@@ -1,0 +1,8 @@
+Experiment No. 6
+==================================================
+Aim:
+A college wants to collect student information through an online registration portal. Create an HTML5 form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: HTML5 <form>, <label>, <input> (text, email, password, radio, checkbox), <fieldset>, <legend>, <select>, <option>, <textarea>, <button> (submit, reset).
+Files Included: Practical_6.html

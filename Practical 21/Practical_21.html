@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser Testing and Resource Optimization</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Tech Fest 2026</h1>
+    <p>20 November | College Auditorium</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Code, Create, Collaborate</h2>
+      <img
+        src="assets/poster.webp"
+        width="1200"
+        height="540"
+        alt="Tech Fest poster with the event date and venue"
+        fetchpriority="high"
+      />
+      <p>Explore coding challenges, workshops and student projects.</p>
+    </section>
+
+    <div class="media">
+      <section>
+        <h2>Audio Preview</h2>
+        <audio controls preload="metadata">
+          <source src="assets/event-chime.wav" type="audio/wav" />
+        </audio>
+        <p>A short musical chime with no speech.</p>
+      </section>
+
+      <section>
+        <h2>Video Preview</h2>
+        <video controls width="640" height="360" preload="metadata" poster="assets/poster.webp">
+          <source src="assets/event-preview.webm" type="video/webm" />
+        </video>
+        <p>An animated event title with no speech.</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>Event Gallery</h2>
+      <img
+        src="assets/poster-small.webp"
+        width="600"
+        height="270"
+        alt="Smaller Tech Fest poster for the gallery"
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+  </main>
+</body>
+</html>

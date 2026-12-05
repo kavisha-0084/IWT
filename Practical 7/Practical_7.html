@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML5 Form Validation</title>
+</head>
+<body>
+  <h1>Student Registration</h1>
+  <p>Fields marked * are required. Use demonstration details only.</p>
+
+  <form id="registration">
+    <p>
+      <label for="name">Full name *</label><br />
+      <input id="name" name="name" type="text" autocomplete="name" required minlength="3" maxlength="50" pattern="[A-Za-z ]{3,50}" title="Use 3-50 letters and spaces" />
+    </p>
+    <p>
+      <label for="email">Email *</label><br />
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="100" />
+    </p>
+    <p>
+      <label for="password">Password *</label><br />
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="20" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,20}" aria-describedby="password-help" />
+    </p>
+    <p id="password-help">Use 8-20 characters, including an uppercase letter, a lowercase letter and a digit.</p>
+
+    <p>
+      <label for="roll">Roll number *</label><br />
+      <input id="roll" name="roll" type="text" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter exactly 10 digits" required />
+    </p>
+    <p>
+      <label for="age">Age (16-60) *</label><br />
+      <input id="age" name="age" type="number" min="16" max="60" step="1" required />
+    </p>
+
+    <fieldset>
+      <legend>Study mode *</legend>
+      <label><input type="radio" name="mode" value="Regular" required /> Regular</label>
+      <label><input type="radio" name="mode" value="Hybrid" /> Hybrid</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Interests</legend>
+      <label><input type="checkbox" name="interests[]" value="Coding" /> Coding</label>
+      <label><input type="checkbox" name="interests[]" value="Design" /> Design</label>
+      <label><input type="checkbox" name="interests[]" value="Robotics" /> Robotics</label>
+    </fieldset>
+
+    <p>
+      <label for="course">Course *</label><br />
+      <select id="course" name="course" required>
+        <option value="">Select a course</option>
+        <option>BE Computer Science</option>
+        <option>BE Electronics</option>
+        <option>BCA</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="address">Address / notes</label><br />
+      <textarea id="address" name="address" rows="3" cols="35" maxlength="250"></textarea>
+    </p>
+
+    <p>
+      <button type="submit">Register</button>
+      <button type="reset">Reset</button>
+    </p>
+    <p id="result" role="status"></p>
+  </form>
+</body>
+</html>

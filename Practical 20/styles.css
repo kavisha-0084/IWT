@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font: 16px/1.6 Arial, sans-serif;
+  margin: 30px;
+  color: #243c49;
+}
+header {
+  border-bottom: 3px solid #327591;
+  padding-bottom: 16px;
+}
+nav {
+  display: flex;
+  gap: 20px;
+}
+a {
+  color: #175f7e;
+}
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin-top: 25px;
+}
+.layout section {
+  padding: 24px;
+  background: #edf6fa;
+  border: 1px solid #b8d2dc;
+}
+@media (max-width: 600px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

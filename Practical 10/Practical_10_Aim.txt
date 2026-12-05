@@ -1,0 +1,8 @@
+Experiment No. 10
+==================================================
+Aim:
+Improve the college/student webpage by implementing semantic HTML elements, meaningful labels, alternative text for images, accessible form controls, keyboard-friendly navigation, and appropriate accessibility features to make the webpage usable by a wider range of users.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Web accessibility (a11y), skip-to-main-content link, tabindex="-1", high-contrast colors, clear keyboard focus outlines, descriptive alt text, and accessible form labels.
+Files Included: Practical_10.html, styles.css

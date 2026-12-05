@@ -1,0 +1,8 @@
+Experiment No. 2
+==================================================
+Aim:
+Create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments, and hyperlinks.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: <!DOCTYPE html>, <html>, <head>, <meta>, <title>, <body>, headings (<h1>, <h2>), paragraphs (<p>), text formatting (<b>, <i>, <u>, <strong>, <em>, <mark>), HTML comments, horizontal rule (<hr>), hyperlinks (<a> with target="_blank" and rel="noopener").
+Files Included: Practical_2.html

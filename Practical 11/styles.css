@@ -1,0 +1,27 @@
+body {
+  font: 1rem/1.7 Georgia, serif;
+  background: #f8f0fa;
+  color: #382743;
+  padding: 2rem;
+}
+h1 {
+  font-family: Arial, sans-serif;
+  color: #653978;
+}
+.external {
+  background: #e8ddf3;
+  color: #4e2867;
+  padding: 1rem;
+  border-left: 5px solid #653978;
+}
+section {
+  width: 90%;
+  max-width: 780px;
+  border-top: 2px solid #b8a4c2;
+  margin-top: 2rem;
+}
+.typography {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}

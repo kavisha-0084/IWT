@@ -1,0 +1,8 @@
+Experiment No. 13
+==================================================
+Aim:
+Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: CSS Box Model (content, padding, border, margin), box-sizing: border-box, border-radius, background colors, and card layout.
+Files Included: Practical_13.html, styles.css

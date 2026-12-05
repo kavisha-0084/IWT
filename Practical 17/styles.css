@@ -1,0 +1,92 @@
+body {
+  margin: 0;
+  background: #131b31;
+  color: #eef2ff;
+  font: 18px/1.6 Arial, sans-serif;
+}
+main {
+  max-width: 850px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+.scene {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 40px auto;
+}
+.planet {
+  position: absolute;
+  inset: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5cf75, #b87539);
+  box-shadow: 0 0 50px #f5cf7540;
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed #667291;
+  border-radius: 50%;
+  animation: spin 8s linear infinite;
+}
+.moon {
+  width: 24px;
+  height: 24px;
+  background: #b2c8ff;
+  border-radius: 50%;
+  margin: -12px auto;
+}
+.paused .orbit {
+  animation-play-state: paused;
+}
+button {
+  font: inherit;
+  padding: 10px 20px;
+  background: #f5cf75;
+  color: #17213b;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 30px 0;
+}
+.project {
+  padding: 25px 45px;
+  color: #eef2ff;
+  border: 1px solid #7582a8;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+.project:hover,
+.project:focus-visible {
+  transform: translateY(-8px) scale(1.05);
+  background: #2b385c;
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit {
+    animation: none;
+  }
+  .project {
+    transition: none;
+  }
+}

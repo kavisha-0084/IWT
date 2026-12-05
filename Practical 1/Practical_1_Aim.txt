@@ -1,0 +1,15 @@
+Experiment No. 1
+==================================================
+Aim:
+Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Student: Bhavika (Roll No. 2610990820, Group No. 9, Sem: 1st, BE-CSE)
+
+Relevant Details:
+1. Client-Server Architecture: A network model where a client (e.g., Google Chrome) sends requests over a network to a server, which processes the request, retrieves data from a database if needed, and returns a response.
+2. HTTP (Hypertext Transfer Protocol): Communication protocol following a request-response model.
+   - Common HTTP Methods: GET (Retrieve data), POST (Send data), PUT (Update data), DELETE (Delete data).
+   - Common HTTP Status Codes: 200 OK, 201 Created, 400 Bad Request, 404 Not Found, 500 Internal Server Error.
+3. Procedure: Inspected https://www.google.com in Google Chrome Developer Tools -> Network tab -> Reloaded page -> Observed Request URL, Request Method, Status Code, Request Headers, Response Headers, and Response payload.
+4. Result: Successfully studied Client-Server Architecture and observed HTTP requests and responses using Google Chrome Developer Tools.

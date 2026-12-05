@@ -1,0 +1,8 @@
+Experiment No. 8
+==================================================
+Aim:
+Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: SEO meta tags (description, robots, theme-color, viewport), favicon (<link rel="icon">), descriptive <title>, semantic HTML5 structure, and logical heading hierarchy.
+Files Included: Practical_8.html

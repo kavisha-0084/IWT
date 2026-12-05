@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS Selectors, Specificity and Inheritance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <article class="profile">
+    <h1>Student Profile</h1>
+    <p>Bhavika is learning web development. This paragraph inherits the profile font.</p>
+    <p class="highlight">Class selector: interested in coding and design.</p>
+    <p id="priority" class="highlight">
+      ID selector wins: this line is green instead of the class color.
+    </p>
+    <p class="note">Combined selector: selected using .profile p.note.</p>
+    <label for="email">College email</label>
+    <input id="email" type="email" value="student@example.com" readonly />
+  </article>
+  <p>Inspect each rule in the browser Styles panel to compare specificity.</p>
+</body>
+</html>

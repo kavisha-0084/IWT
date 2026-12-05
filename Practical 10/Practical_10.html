@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accessible Student Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <h1>Accessible Student Services</h1>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a> | <a href="#help">Request help</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="services">
+      <h2>Learning Without Barriers</h2>
+      <img
+        src="assets/library.svg"
+        width="480"
+        height="180"
+        alt="Open book representing college library and learning services"
+      />
+      <ul>
+        <li>Accessible study resources</li>
+        <li>Academic support appointments</li>
+        <li>Library assistance</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2>Ask for Help</h2>
+      <form id="feedback">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option>Course support</option>
+          <option>Portal feedback</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="3" required minlength="5"></textarea>
+
+        <button type="submit">Submit feedback</button>
+        <p id="feedback-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Navigate with Tab and Shift+Tab. Activate controls with Enter or Space.</p>
+  </footer>
+</body>
+</html>

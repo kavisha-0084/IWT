@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transforms, Transitions and Animations</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Orbit Studio</h1>
+    <p>Ideas in motion.</p>
+    <div class="scene" aria-hidden="true">
+      <div class="planet"></div>
+      <div class="orbit"><div class="moon"></div></div>
+    </div>
+    <button id="pause" type="button" aria-pressed="false">Pause animation</button>
+    <p id="motion-status" role="status">Animation running.</p>
+
+    <div class="projects">
+      <a href="#details" class="project">Explore</a>
+      <a href="#details" class="project">Create</a>
+      <a href="#details" class="project">Launch</a>
+    </div>
+
+    <section id="details">
+      <h2>Motion Effects</h2>
+      <p>The orbit uses keyframes. The links use transforms and transitions on hover and keyboard focus.</p>
+    </section>
+  </main>
+</body>
+</html>

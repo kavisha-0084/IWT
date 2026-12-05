@@ -1,0 +1,8 @@
+Experiment No. 23
+==================================================
+Aim:
+Perform maintenance of the deployed website by updating webpage content, checking and correcting broken links, validating HTML and CSS, and verifying accessibility and responsive behavior across different screen sizes.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Website maintenance — updating outdated dates/content, creating missing linked pages (resources.html), fixing broken anchor links, replacing fixed-width CSS with responsive layout, and verifying accessibility.
+Files Included: Practical_23.html (updated), resources.html, styles.css, before.html (outdated), before.css

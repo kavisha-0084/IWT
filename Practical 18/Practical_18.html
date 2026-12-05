@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bootstrap Grid and Utilities</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+</head>
+<body>
+  <header class="bg-primary text-white p-4 text-center">
+    <h1>College Learning Hub</h1>
+    <p class="mb-0">Bootstrap Grid and Utilities</p>
+  </header>
+
+  <main class="container my-4">
+    <div class="row g-4">
+      <section class="col-12 col-md-8">
+        <div class="bg-light border rounded p-4 h-100">
+          <h2>Main Content</h2>
+          <p>This section occupies 8 columns on medium and larger screens.</p>
+        </div>
+      </section>
+      <aside class="col-12 col-md-4">
+        <div class="bg-warning-subtle border rounded p-4 h-100">
+          <h2>Noticeboard</h2>
+          <p>This sidebar occupies 4 columns.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="row g-3 mt-2" aria-label="Learning activities">
+      <article class="col-12 col-sm-6 col-lg-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+          <h2 class="h4">Learn</h2>
+          <p class="mb-0">A responsive column with spacing and border utilities.</p>
+        </div>
+      </article>
+      <article class="col-12 col-sm-6 col-lg-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+          <h2 class="h4">Practise</h2>
+          <p class="mb-0">A responsive column with spacing and border utilities.</p>
+        </div>
+      </article>
+      <article class="col-12 col-sm-6 col-lg-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+          <h2 class="h4">Build</h2>
+          <p class="mb-0">A responsive column with spacing and border utilities.</p>
+        </div>
+      </article>
+    </section>
+
+    <p class="text-center fw-bold mt-4">Resize the browser to see the columns stack.</p>
+  </main>
+
+  <footer class="bg-dark text-white text-center p-3">College Learning Hub</footer>
+</body>
+</html>

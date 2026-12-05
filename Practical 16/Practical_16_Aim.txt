@@ -1,0 +1,8 @@
+Experiment No. 16
+==================================================
+Aim:
+Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo-elements ::before and ::after to insert decorative or functional content without modifying HTML.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Pseudo-elements (::before, ::after, ::first-letter) and pseudo-classes (:hover, :focus-visible, :nth-child(even), :valid, :invalid, :not(:placeholder-shown)).
+Files Included: Practical_16.html, styles.css

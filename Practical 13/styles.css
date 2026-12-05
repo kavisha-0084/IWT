@@ -1,0 +1,33 @@
+body {
+  background: #fff5e9;
+  color: #4f3020;
+  font: 16px/1.6 Arial, sans-serif;
+  margin: 30px;
+}
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.product {
+  box-sizing: border-box;
+  width: 280px;
+  height: 300px;
+  padding: 20px;
+  margin: 10px 0;
+  border: 3px solid #c39363;
+  border-radius: 10px;
+  background: #fffdf8;
+}
+.featured {
+  background: #ffe4bb;
+  border-color: #a45120;
+}
+.price {
+  font-size: 28px;
+  font-weight: bold;
+}
+.stock {
+  border-top: 1px dashed #b28a62;
+  padding-top: 12px;
+}

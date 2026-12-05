@@ -1,0 +1,8 @@
+Experiment No. 24
+==================================================
+Aim:
+Develop and deploy a complete responsive website integrating HTML5, CSS3, Bootstrap, testing, optimization, and deployment techniques as a mini project.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Full multi-page responsive mini-project (Campus Coding Club) integrating semantic HTML5, custom CSS3 variables & media queries, Bootstrap 5 grid/cards/tables/forms, accessible mobile menu using <details>/<summary>, and GitHub Pages deployment.
+Files Included: Practical_24.html (index/events), events.html, join.html, confirmation.html, styles.css

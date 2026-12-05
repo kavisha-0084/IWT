@@ -1,0 +1,8 @@
+Experiment No. 19
+==================================================
+Aim:
+Build a student portal interface using Bootstrap Navbar, responsive navigation, forms, buttons, cards, and grid components.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Bootstrap Navbar with collapsible mobile toggler, Cards, Buttons, Form controls (form-control, form-select, form-label), and responsive Grid.
+Files Included: Practical_19.html

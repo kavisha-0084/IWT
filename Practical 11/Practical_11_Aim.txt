@@ -1,0 +1,8 @@
+Experiment No. 11
+==================================================
+Aim:
+Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and basic text styling.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Inline CSS (style attribute), Internal CSS (<style>), External CSS (<link rel="stylesheet">), relative units (rem, em, %), typography (font-family, letter-spacing, text-transform, line-height).
+Files Included: Practical_11.html, styles.css

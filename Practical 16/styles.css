@@ -1,0 +1,70 @@
+body {
+  background: #f2effb;
+  color: #39264f;
+  font: 17px/1.7 Arial, sans-serif;
+  margin: 40px;
+}
+main {
+  max-width: 700px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin-top: 12px;
+  background: #8c5bb4;
+}
+.intro::first-letter {
+  font-size: 1.6em;
+  font-weight: bold;
+}
+.benefits {
+  list-style: none;
+  padding: 0;
+}
+.benefits li {
+  padding: 10px;
+}
+.benefits li::before {
+  content: "✓ ";
+  color: #386529;
+  font-weight: bold;
+}
+.benefits li:nth-child(even) {
+  background: #f1ebfa;
+}
+.more::after {
+  content: " →";
+}
+a {
+  color: #653583;
+}
+a:hover {
+  color: #a43155;
+}
+input {
+  display: block;
+  padding: 10px;
+  font: inherit;
+  border: 2px solid #82758f;
+}
+input:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #a05b00;
+  outline-offset: 4px;
+}
+input:not(:placeholder-shown):invalid {
+  border-color: #b02626;
+}
+input:not(:placeholder-shown):valid {
+  border-color: #2f732a;
+}
+details[open] summary {
+  font-weight: bold;
+  color: #653583;
+}

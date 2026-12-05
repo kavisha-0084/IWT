@@ -1,0 +1,8 @@
+Experiment No. 14
+==================================================
+Aim:
+Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: CSS Flexbox (display: flex, flex-flow, justify-content, align-items, gap, flex-direction, flex-grow, align-self) and responsive media query for mobile viewports.
+Files Included: Practical_14.html, styles.css

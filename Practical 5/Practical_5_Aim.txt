@@ -1,0 +1,8 @@
+Experiment No. 5
+==================================================
+Aim:
+Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: <figure>, <figcaption>, <img> with alt/width/height, <audio> with controls and preload, <video> with controls, poster, and <source> fallback, <time> element.
+Files Included: Practical_5.html

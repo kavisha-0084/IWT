@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inline, Internal and External CSS</title>
+  <style>
+    .internal {
+      color: #1d536b;
+      background: #dceff5;
+      padding: 1em;
+      font-style: italic;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Three Ways to Apply CSS</h1>
+  <p class="external">This paragraph uses the external stylesheet.</p>
+  <p class="internal">This paragraph uses internal CSS.</p>
+  <p style="color: #8a3517; background: #ffecd7; padding: 1em; font-weight: bold;">
+    This paragraph uses inline CSS.
+  </p>
+
+  <section>
+    <h2>Typography and Units</h2>
+    <p class="typography">Relative units, letter spacing and line height make text readable.</p>
+    <p>
+      The body uses rem, the internal paragraph uses em, and the section uses a percentage width
+      with a pixel maximum.
+    </p>
+  </section>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Portal: UI and UX</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Student Desk</h1>
+    <nav aria-label="Student portal">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#courses">Courses</a>
+      <a href="#help">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard">
+      <h2>Your Study Week</h2>
+      <div class="summary">
+        <article>
+          <h3>Attendance</h3>
+          <p>92%</p>
+        </article>
+        <article>
+          <h3>Upcoming tasks</h3>
+          <p>2 practicals</p>
+        </article>
+        <article>
+          <h3>Library books</h3>
+          <p>1 due Friday</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="courses">
+      <h2>Current Courses</h2>
+      <ul>
+        <li>Web Technologies — HTML forms practical</li>
+        <li>Programming — Arrays worksheet</li>
+        <li>Mathematics — Tutorial 4</li>
+      </ul>
+      <a class="button" href="#help">Get course support</a>
+    </section>
+
+    <section id="help">
+      <h2>Ask for Help</h2>
+      <form id="feedback">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option>Course support</option>
+          <option>Portal feedback</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="3" required minlength="5"></textarea>
+
+        <button type="submit">Submit feedback</button>
+        <p id="feedback-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

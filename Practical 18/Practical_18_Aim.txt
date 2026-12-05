@@ -1,0 +1,8 @@
+Experiment No. 18
+==================================================
+Aim:
+Develop a Web Page Layout using Bootstrap Grid System and Utility Classes.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Bootstrap 5 12-column responsive grid system (container, row, col-12, col-sm-6, col-md-8, col-md-4, col-lg-4), spacing, color, border, and shadow utility classes.
+Files Included: Practical_18.html

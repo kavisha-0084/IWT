@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration Form</title>
+</head>
+<body>
+  <h1>Student Registration</h1>
+  <p>Use demonstration details only.</p>
+
+  <form id="registration">
+    <p>
+      <label for="name">Full name</label><br />
+      <input id="name" name="name" type="text" autocomplete="name" />
+    </p>
+    <p>
+      <label for="email">Email</label><br />
+      <input id="email" name="email" type="email" autocomplete="email" />
+    </p>
+    <p>
+      <label for="password">Password</label><br />
+      <input id="password" name="password" type="password" autocomplete="new-password" />
+    </p>
+
+    <fieldset>
+      <legend>Study mode</legend>
+      <label><input type="radio" name="mode" value="Regular" /> Regular</label>
+      <label><input type="radio" name="mode" value="Hybrid" /> Hybrid</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Interests</legend>
+      <label><input type="checkbox" name="interests[]" value="Coding" /> Coding</label>
+      <label><input type="checkbox" name="interests[]" value="Design" /> Design</label>
+      <label><input type="checkbox" name="interests[]" value="Robotics" /> Robotics</label>
+    </fieldset>
+
+    <p>
+      <label for="course">Course</label><br />
+      <select id="course" name="course">
+        <option value="">Select a course</option>
+        <option>BE Computer Science</option>
+        <option>BE Electronics</option>
+        <option>BCA</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="address">Address / notes</label><br />
+      <textarea id="address" name="address" rows="3" cols="35" maxlength="250"></textarea>
+    </p>
+
+    <p>
+      <button type="submit">Register</button>
+      <button type="reset">Reset</button>
+    </p>
+    <p id="result" role="status"></p>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>

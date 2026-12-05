@@ -1,0 +1,8 @@
+Experiment No. 21
+==================================================
+Aim:
+A responsive college event webpage contains multiple images, CSS files, and media resources. Test the webpage on different browsers and screen sizes, identify compatibility issues, and optimize its images, CSS, and media resources to improve loading performance.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Web performance optimization — consolidating redundant CSS files, converting PNG images to WebP, using fetchpriority="high" for hero images, loading="lazy" and decoding="async" for below-the-fold images, and preload="metadata" for audio/video.
+Files Included: Practical_21.html (optimized), styles.css (consolidated), before.html, before-layout.css, before-type.css

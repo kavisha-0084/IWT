@@ -1,0 +1,8 @@
+Experiment No. 3
+==================================================
+Aim:
+Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, <article>, <aside>, and <footer>.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Semantic HTML5 layout elements (<header>, <nav>, <main>, <section>, <article>, <aside>, <footer>), internal anchor navigation, aria-label.
+Files Included: Practical_3.html

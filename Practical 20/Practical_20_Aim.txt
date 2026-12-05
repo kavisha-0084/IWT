@@ -1,0 +1,8 @@
+Experiment No. 20
+==================================================
+Aim:
+A college website has been developed using HTML5 and CSS3, but some elements are incorrectly aligned, links are not working, and the webpage contains HTML and CSS errors. Identify and correct the errors using Browser Developer Tools and validate the corrected HTML and CSS code.
+
+Course: Introduction to Web Technologies (26CSE0106)
+Concepts Covered: Debugging broken HTML tags, fixing broken anchor links, correcting invalid CSS properties (e.g., 'gren', '18pixels'), replacing fixed widths with responsive CSS Grid, and validating HTML/CSS.
+Files Included: Practical_20.html (corrected), styles.css (corrected), before.html (original broken), before.css (original broken)
