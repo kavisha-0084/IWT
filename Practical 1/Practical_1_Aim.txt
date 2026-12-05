@@ -4,7 +4,7 @@ Aim:
 Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.
 
 Course: Introduction to Web Technologies (26CSE0106)
-Student: Bhavika (Roll No. 2610990820, Group No. 9, Sem: 1st, BE-CSE)
+Student: Kavisha (Roll No. 2610990084, Group No. 9, Sem: 1st, BE-CSE)
 
 Relevant Details:
 1. Client-Server Architecture: A network model where a client (e.g., Google Chrome) sends requests over a network to a server, which processes the request, retrieves data from a database if needed, and returns a response.
