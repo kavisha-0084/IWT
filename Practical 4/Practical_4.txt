@@ -1,0 +1,230 @@
+Practical 4
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 4. 
+Aim: Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and 
+navigation links. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>CS201: Data Structures & Algorithms</title> 
+<style> 
+body { font-family: sans-serif; margin: 0; padding: 1.5rem; line-height: 1.6; background: #f8f9fa; color: 
+#212529; } 
+.container { max-width: 850px; margin: 0 auto; background: #fff; padding: 2rem; border: 1px solid #dee2e6; 
+border-radius: 4px; } 
+header { border-bottom: 2px solid #003366; padding-bottom: 0.5rem; margin-bottom: 1rem; } 
+h1 { color: #003366; margin: 0 0 0.5rem 0; } 
+nav { background: #e9ecef; padding: 0.6rem 1rem; border-radius: 4px; margin-bottom: 1.5rem; } 
+nav a { margin-right: 1rem; color: #003366; text-decoration: none; font-weight: bold; } 
+nav a:hover { text-decoration: underline; } 
+section { margin-bottom: 1.5rem; } 
+h2 { color: #003366; border-bottom: 1px solid #ced4da; padding-bottom: 0.3rem; } 
+h3 { color: #333; margin-top: 1rem; margin-bottom: 0.5rem; font-size: 1.05rem; } 
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; margin-bottom: 1rem; } 
+th, td { border: 1px solid #ced4da; padding: 0.6rem; text-align: left; } 
+th { background: #f1f3f5; color: #003366; } 
+footer { border-top: 1px solid #ced4da; padding-top: 1rem; font-size: 0.9rem; text-align: center; color: 
+#6c757d; } 
+</style> 
+</head> 
+<body> 
+<div class="container"> 
+<header> 
+  <h1>CS201: Data Structures &amp; Algorithms</h1> 
+  <p>Department of Computer Science &bull; Chitkara University</p> 
+</header> 
+ 
+<nav> 
+  <a href="#overview">Overview</a> 
+  <a href="#prerequisites">Prerequisites</a> 
+  <a href="#syllabus">Syllabus</a> 
+  <a href="#grading">Grading Policy</a> 
+  <a href="#resources">Resources</a> 
+  <a href="#contact">Contact</a> 
+</nav> 
+ 
+<section id="overview"> 
+  <h2>Course Overview</h2> 
+  <p>This course covers fundamental data structures, algorithm design paradigms, computational 
+complexity, and practical problem-solving using modern programming languages.</p> 
+</section> 
+ 
+<section id="prerequisites"> 
+  <h2>Prerequisites</h2> 
+  <ul> 
+    <li>Proficiency in C, C++, or Java</li> 
+    <li>Basic knowledge of discrete mathematics</li> 
+    <li>Familiarity with command-line environments and version control</li> 
+  </ul> 
+</section> 
+ 
+<section id="syllabus"> 
+  <h2>Course Modules &amp; Weekly Topics</h2> 
+  <ol> 
+    <li> 
+      Foundations &amp; Linear Structures 
+      <ul> 
+        <li>Asymptotic notation and recurrence relations</li> 
+        <li>Dynamic arrays and singly/doubly linked lists</li> 
+        <li>Stacks, queues, and priority heaps</li> 
+      </ul> 
+    </li> 
+    <li> 
+      Non-Linear Hierarchies &amp; Trees 
+      <ul> 
+        <li>Binary search trees (BST)</li> 
+        <li>Balanced trees (AVL, Red-Black Trees)</li> 
+        <li>Tries and multi-way search trees</li> 
+      </ul> 
+    </li> 
+    <li> 
+      Graph Theory &amp; Algorithms 
+      <ul> 
+        <li>Graph representations (Adjacency list &amp; matrix)</li> 
+        <li>Breadth-First Search (BFS) and Depth-First Search (DFS)</li> 
+        <li>Shortest path algorithms (Dijkstra, Bellman-Ford)</li> 
+      </ul> 
+    </li> 
+  </ol> 
+</section> 
+ 
+<section id="grading"> 
+  <h2>Grading &amp; Evaluation Policy</h2> 
+  <p>Evaluation is carried out under the Choice Based Credit System (CBCS) consisting of Continuous 
+Internal Assessment (40%) and End Term Examination (60%), alongside Chitkara University's 10-point 
+letter grading scale.</p> 
+ 
+  <h3>Assessment Weightage Scheme</h3> 
+  <table> 
+    <thead> 
+      <tr> 
+        <th>Evaluation Component</th> 
+        <th>Weight</th> 
+        <th>Assessment Details</th> 
+      </tr> 
+    </thead> 
+    <tbody> 
+      <tr> 
+        <td>Sessional Tests (ST-I &amp; ST-II)</td> 
+        <td>25%</td> 
+        <td>Mid-term written evaluations</td> 
+      </tr> 
+      <tr> 
+        <td>Continuous Assessment</td> 
+        <td>15%</td> 
+        <td>Quizzes, lab performance, and assignments</td> 
+      </tr> 
+      <tr> 
+        <td>End Term Examination</td> 
+        <td>60%</td> 
+        <td>Comprehensive university end-semester examination</td> 
+      </tr> 
+    </tbody> 
+  </table> 
+  <h3>10-Point Scale &amp; Letter Grades</h3> 
+  <table> 
+    <thead> 
+      <tr> 
+        <th>Letter Grade</th> 
+        <th>Grade Point</th> 
+        <th>Marks Range</th> 
+        <th>Performance Description</th> 
+      </tr> 
+    </thead> 
+    <tbody> 
+      <tr> 
+        <td>O</td> 
+        <td>10</td> 
+        <td>80 &ndash; 100</td> 
+        <td>Outstanding</td> 
+      </tr> 
+      <tr> 
+        <td>A+</td> 
+        <td>9</td> 
+        <td>70 &ndash; 79</td> 
+        <td>Excellent</td> 
+      </tr> 
+      <tr> 
+        <td>A</td> 
+        <td>8</td> 
+        <td>60 &ndash; 69</td> 
+        <td>Very Good</td> 
+      </tr> 
+      <tr> 
+        <td>B+</td> 
+        <td>7</td> 
+        <td>55 &ndash; 59</td> 
+        <td>Good</td> 
+      </tr> 
+      <tr> 
+        <td>B</td> 
+        <td>6</td> 
+        <td>50 &ndash; 54</td> 
+        <td>Above Average</td> 
+      </tr> 
+      <tr> 
+        <td>C</td> 
+        <td>5</td> 
+        <td>45 &ndash; 49</td> 
+        <td>Average</td> 
+      </tr> 
+      <tr> 
+        <td>P</td> 
+        <td>4</td> 
+        <td>40 &ndash; 44</td> 
+        <td>Pass</td> 
+      </tr> 
+      <tr> 
+        <td>F</td> 
+        <td>0</td> 
+        <td>Below 40</td> 
+        <td>Fail / Re-appear</td> 
+      </tr> 
+    </tbody> 
+  </table> 
+  <p><em>Note: A minimum attendance of 75% is mandatory to be eligible for appearing in the End Term 
+Examination.</em></p> 
+</section> 
+<section id="resources"> 
+  <h2>Learning Resources &amp; Hyperlinks</h2> 
+  <ul> 
+    <li>Lecture notes and slide decks: <a href="#overview">Course Portal Archive</a></li> 
+    <li>Online code submission system: <a href="#syllabus">Lab Judge System</a></li> 
+    <li>Documentation: <a href="#prerequisites">Environment Setup Guide</a></li> 
+  </ul> 
+</section> 
+ 
+<section id="contact"> 
+  <h2>Instructor Contact</h2> 
+  <p>Office Hours: Monday &amp; Wednesday, 14:00 &ndash; 16:00</p> 
+  
+<p>Questions? 
+Reach 
+out 
+via 
+email: 
+<a 
+href="mailto:instructor@chitkara.edu.in">instructor@chitkara.edu.in</a></p> 
+</section> 
+ 
+<footer> 
+  <p>&copy; 2025 Department of Computer Science, Chitkara University. All rights reserved. &bull; <a 
+href="#overview">Return to Top</a></p> 
+</footer> 
+ 
+</div> 
+ 
+</body> 
+</html> 
+Output Screenshot: 
+20

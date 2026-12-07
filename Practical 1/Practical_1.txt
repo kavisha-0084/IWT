@@ -1,0 +1,85 @@
+Practical 1
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 1. 
+Aim: Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser 
+Developer Tools 
+Objective: Client-Server Architecture is a foundational model for how the web operates, dictating how the 
+browser (client) interacts with websites (servers). 
+ 
+1. Conceptual Model: Client–Server Architecture 
+This model is a distributed application structure that partitions tasks between providers of a resource 
+(servers) and service requesters (clients). 
+ 
+The Client: This is the application one uses to read a web page or use a web browser (Chrome, 
+Firefox, Safari). The client is the initiator. It sends a request for data or a page. 
+ 
+The Server: This is a remote computer system that "serves" content. It listens for incoming requests 
+and responds to them by processing data and returning information. 
+ 
+The Communication Mechanism: Clients and servers talk to each other over a network (like the 
+Internet) using a protocol, most commonly HTTP (Hypertext Transfer Protocol). 
+ 
+2. Seeing it in Action: Observing HTTP requests 
+A. Pre-Visualization (Simulated) 
+If we are using a terminal as a client to create, move, and query files on a server, the terminal history is a 
+perfect metaphor for the discrete, request-based nature of HTTP. The user's prompt (green) is the client 
+request; the command output (white) is the server response. 
+The specific interaction below shows a user moving a file (mv), viewing a protected system file (less), and 
+then querying the manual definitions of two fundamental tools (whatis cat, whatis less).  
+B. Observing the Real Dialogue: Browser Developer Tools 
+HTTP interaction using Browser Developer Tools. 
+Step 1: Opening Developer Tools 
+After opening any webpage (e.g., google.com) in browser, right-click anywhere and select "Inspect," or 
+press F12 (or Cmd + Option + I on Mac). 
+Step 2: Navigate to the 'Network' Tab 
+Click on the "Network" tab at the top of the pane that appears. This tab is the telescope into the HTTP 
+traffic. By default, it may be empty. 
+Step 3: Trigger a Request (Reload the Page) 
+Reload the page (press F5 or Ctrl+R). The Network tab will suddenly fill with dozens, perhaps hundreds, of 
+entries. Each entry represents one client-server interaction—one HTTP GET request. 
+Step 4: Analyse a Single GET Request 
+Click on the very first entry (which usually has the name of the website domain itself). A new panel will 
+open, detailing that request. Observe the following key tabs: 
+I. The Headers Tab (The Request Metadata) 
+This is where you see the request parameters sent by the client, and the initial metadata received from the 
+server. Look for: 
+ 
+General: 
+o Request URL: (e.g., https://www.google.com/) is exactly what the client requested. 
+Compare this to the user executing the whatis cat command. The command is the URL. 
+o Request Method: (GET). The client is saying "give me this." Compare to running cat or 
+less. 
+o Status Code: (200 OK). This is the server's primary response code. A green 200 means 
+success. Compare to the successful, direct output of the whereis and whatis commands. 
+ 
+Request Headers: (What our browser tells google) 
+o User-Agent: Identifies the browser type and operating system. (e.g., "Mozilla/5.0 (Windows 
+NT 10.0; Win64; x64)..."). 
+o Accept: What format the client wants (e.g., text/html). 
+ 
+Response Headers: (What Google (server) tells the browser) 
+o Content-Type: (e.g., text/html; charset=UTF-8). The server confirms that it is sending 
+an HTML document. 
+o Date: When the response was generated. 
+II. The Payload (or Request) Tab (Data Sent) 
+For a GET request, this tab is usually empty or shows simple URL parameters. However, if we submit a 
+search query, the search terms (e.g., q=Client-Server+Architecture) will appear here as data sent from 
+the client. 
+III. The Response Tab (The Server's Answer) 
+This tab displays the body of the server's response. 
+ 
+What you will see: A massive, disorganized wall of code (HTML, JavaScript, CSS). This is the raw 
+definition of the Google homepage. 
+ 
+The Analogy: This raw response code is analogous to the multiline output of the manual pages 
+(whatis less), or even the contents of /etc/passwd that were viewed using less. The terminal 
+shows simple, filtered text output; the browser receives raw code and then renders it into the visual 
+page we see. 
+Output Screenshot:

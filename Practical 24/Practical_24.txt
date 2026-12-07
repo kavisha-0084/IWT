@@ -1,0 +1,408 @@
+Practical 24
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Develop and deploy a complete responsive website integrating HTML5, CSS3, Bootstrap, testing, optimization, and deployment techniques as a mini project.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 24. 
+Aim: Develop and deploy a complete responsive website integrating HTML5, CSS3, Bootstrap, testing, optimization, 
+and deployment techniques as a mini project. 
+Program:. 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="description" content="University Academic and Event Portal"> 
+    <title>Academic &amp; Student Services Portal</title> 
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg 
+xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-
+size='90'>🎓</text></svg>"> 
+    <link 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+rel="stylesheet"> 
+    <style> 
+        *, *::before, *::after { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        } 
+ 
+        body { 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", 
+Roboto, sans-serif; 
+            line-height: 1.6; 
+        } 
+ 
+        .skip-link { 
+            position: absolute; 
+            top: -100px; 
+            left: 1rem; 
+            background: #0f172a; 
+            color: #f8fafc; 
+            padding: 0.5rem 1rem; 
+            z-index: 9999; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-weight: 600; 
+        } 
+ 
+        .skip-link:focus { 
+            top: 1rem; 
+        } 
+ 
+        .hero-section { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); 
+        } 
+ 
+        .hero-orb { 
+            width: 120px; 
+            height: 120px; 
+            background: rgba(255, 255, 255, 0.08); 
+            border: 2px solid rgba(255, 255, 255, 0.15); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 3.5rem; 
+            animation: orbPulse 4s infinite ease-in-out; 
+        } 
+ 
+        @keyframes orbPulse { 
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); 
+            } 
+            50% { 
+                transform: scale(1.06); 
+                box-shadow: 0 0 30px rgba(245, 158, 11, 0.4); 
+            } 
+        } 
+ 
+        .portal-card { 
+            transition: transform 0.25s ease, box-shadow 0.25s ease; 
+            border: 1px solid #e2e8f0; 
+        } 
+ 
+        .portal-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08); 
+        } 
+ 
+        .card-icon { 
+            font-size: 2.2rem; 
+        } 
+ 
+        .profile-avatar { 
+            font-size: 4rem; 
+            display: inline-block; 
+            transition: transform 0.3s ease; 
+        } 
+ 
+        .profile-avatar:hover { 
+            transform: scale(1.1) rotate(5deg); 
+        } 
+ 
+        img, picture, video { 
+            max-width: 100%; 
+            height: auto; 
+            display: block; 
+        } 
+ 
+        @media (max-width: 768px) { 
+            .hero-section h1 { 
+                font-size: 2.2rem; 
+            } 
+        } 
+    </style> 
+</head> 
+<body class="bg-light min-vh-100 d-flex flex-column text-secondary"> 
+ 
+    <a href="#main-content" class="skip-link">Skip to content</a> 
+ 
+    <header> 
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm 
+py-3" aria-label="Portal Navigation"> 
+            <div class="container"> 
+                <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" 
+href="#dashboard"> 
+                    <span aria-hidden="true">🎓</span> Chitkara <span class="text-
+warning">Portal</span> 
+                </a> 
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-
+label="Toggle navigation"> 
+                    <span class="navbar-toggler-icon"></span> 
+                </button> 
+                <div class="collapse navbar-collapse" id="navContent"> 
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2"> 
+                        <li class="nav-item"><a class="nav-link active fw-semibold" 
+aria-current="page" href="#dashboard">Dashboard</a></li> 
+                        <li class="nav-item"><a class="nav-link" 
+href="#services">Services</a></li> 
+                        <li class="nav-item"><a class="nav-link" 
+href="#notices">Notices</a></li> 
+                        <li class="nav-item"><a class="nav-link" 
+href="#support">Helpdesk</a></li> 
+                        <li class="nav-item ms-lg-2"> 
+                            <button type="button" class="btn btn-outline-warning btn-sm 
+px-4 fw-bold" onclick="alert('Session terminated.')">Sign Out</button> 
+                        </li> 
+                    </ul> 
+                </div> 
+            </div> 
+        </nav> 
+    </header> 
+ 
+    <div class="hero-section py-5 text-white" id="dashboard"> 
+        <div class="container py-4"> 
+            <div class="row align-items-center g-4"> 
+                <div class="col-lg-8 text-center text-lg-start"> 
+                    <span class="badge bg-warning text-dark px-3 py-2 text-uppercase 
+fw-bold mb-3">Academic Session 2026–2027</span> 
+                    <h1 class="display-4 fw-bold text-white mb-2">Engineering &amp; 
+Technology Portal</h1> 
+                    <p class="lead text-light opacity-75 mb-0">Centralized academic 
+performance tracking, computing lab allocations, and institutional administration.</p> 
+                </div> 
+                <div class="col-lg-4 text-center text-lg-end d-none d-lg-block"> 
+                    <div class="hero-orb mx-auto ms-lg-auto" aria-hidden="true">⚡</div> 
+                </div> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    <main class="container my-5 flex-grow-1" id="main-content"> 
+        <div class="row g-4"> 
+ 
+            <div class="col-lg-8"> 
+ 
+                <section class="mb-5" id="services" aria-labelledby="services-title"> 
+                    <h2 class="h4 fw-bold text-dark mb-4 pb-2 border-bottom d-flex 
+align-items-center gap-2" id="services-title"> 
+                        <span aria-hidden="true">📊</span> Core Services 
+                    </h2> 
+                    <div class="row g-3"> 
+                        <div class="col-sm-6 col-md-4"> 
+                            <article class="card h-100 border-0 shadow-sm rounded-3 
+portal-card"> 
+                                <div class="card-body p-4 text-center d-flex flex-
+column justify-content-between"> 
+                                    <div class="card-icon mb-2" aria-
+hidden="true">🕒</div> 
+                                    <h3 class="h6 fw-bold text-dark mb-1">Lecture 
+Timetable</h3> 
+                                    <p class="small text-muted mb-3">Schedules, 
+classroom mappings, and faculty directories.</p> 
+                                    <button type="button" class="btn btn-sm btn-
+outline-warning w-100 fw-bold" onclick="showStatus('Loading schedules...', 
+'info')">Access Schedule</button> 
+                                </div> 
+                            </article> 
+                        </div> 
+                        <div class="col-sm-6 col-md-4"> 
+                            <article class="card h-100 border-0 shadow-sm rounded-3 
+portal-card"> 
+                                <div class="card-body p-4 text-center d-flex flex-
+column justify-content-between"> 
+                                    <div class="card-icon mb-2" aria-
+hidden="true">💳</div> 
+                                    <h3 class="h6 fw-bold text-dark mb-1">Fee 
+Management</h3> 
+                                    <p class="small text-muted mb-3">Semester fee 
+ledger, receipts, and dues status.</p> 
+                                    <button type="button" class="btn btn-sm btn-
+outline-warning w-100 fw-bold" onclick="showStatus('Connecting to payment gateway...', 
+'info')">Pay Online</button> 
+                                </div> 
+                            </article> 
+                        </div> 
+                        <div class="col-sm-12 col-md-4"> 
+                            <article class="card h-100 border-0 shadow-sm rounded-3 
+portal-card"> 
+                                <div class="card-body p-4 text-center d-flex flex-
+column justify-content-between"> 
+                                    <div class="card-icon mb-2" aria-
+hidden="true">🏆</div> 
+                                    <h3 class="h6 fw-bold text-dark mb-1">Academic 
+Records</h3> 
+                                    <p class="small text-muted mb-3">Cumulative GPA 
+calculations and semester transcript copies.</p> 
+                                    <button type="button" class="btn btn-sm btn-
+outline-warning w-100 fw-bold" onclick="showStatus('Compiling transcripts...', 
+'info')">View Report</button> 
+                                </div> 
+                            </article> 
+                        </div> 
+                    </div> 
+                </section> 
+ 
+                <section id="support" aria-labelledby="support-title"> 
+                    <h2 class="h4 fw-bold text-dark mb-4 pb-2 border-bottom d-flex 
+align-items-center gap-2" id="support-title"> 
+                        <span aria-hidden="true">📬</span> Helpdesk Inquiry 
+Registration 
+                    </h2> 
+ 
+                    <div id="status-box" class="alert d-none rounded-3 py-3" 
+role="status" aria-live="polite"></div> 
+ 
+                    <div class="card border-0 shadow-sm rounded-3"> 
+                        <div class="card-body p-4 p-md-5"> 
+                            <form id="helpdesk-form" 
+onsubmit="handleTicketSubmit(event)" novalidate> 
+                                <div class="row g-3"> 
+                                    <div class="col-md-6"> 
+                                        <label for="student-name" class="form-label 
+small fw-bold text-dark">Full Name</label> 
+                                        <input type="text" class="form-control" 
+id="student-name" required value="Kavisha Pandey"> 
+                                    </div> 
+                                    <div class="col-md-6"> 
+                                        <label for="student-email" class="form-label 
+small fw-bold text-dark">Institutional Email</label> 
+                                        <input type="email" class="form-control" 
+id="student-email" required value="kavisha.cs@chitkara.edu"> 
+                                    </div> 
+                                    <div class="col-12"> 
+                                        <label for="ticket-type" class="form-label 
+small fw-bold text-dark">Category</label> 
+                                        <select class="form-select" id="ticket-type"> 
+                                            <option value="exam">Examination 
+Registration</option> 
+                                            <option value="lab">Laboratory System 
+Allocation</option> 
+                                            <option value="hostel">Campus 
+Accommodation</option> 
+                                        </select> 
+                                    </div> 
+                                    <div class="col-12"> 
+                                        <label for="ticket-msg" class="form-label small 
+fw-bold text-dark">Inquiry Description</label> 
+                                        <textarea class="form-control" id="ticket-msg" 
+rows="4" placeholder="Detail your technical or academic concern..." 
+required></textarea> 
+                                    </div> 
+                                    <div class="col-12 mt-4"> 
+                                        <button type="submit" class="btn btn-warning w-
+100 py-2.5 fw-bold text-dark">Submit Support Ticket</button> 
+                                    </div> 
+                                </div> 
+                            </form> 
+                        </div> 
+                    </div> 
+                </section> 
+ 
+            </div> 
+ 
+            <div class="col-lg-4" id="notices"> 
+ 
+                <section class="card border-0 shadow-sm rounded-3 mb-4" aria-
+labelledby="notices-title"> 
+                    <div class="card-body p-4"> 
+                        <h2 class="h5 fw-bold text-dark mb-4 d-flex align-items-center 
+gap-2" id="notices-title"> 
+                            <span aria-hidden="true">🔔</span> Campus Bulletins 
+                        </h2> 
+                        <div class="d-flex flex-column gap-3"> 
+                            <article class="p-3 bg-light border-start border-warning 
+border-4 rounded-end"> 
+                                <h3 class="h6 fw-bold text-dark mb-1">Winter Laboratory 
+Schedule</h3> 
+                                <time class="d-block small text-muted mb-2" 
+datetime="2026-12-05">December 5, 2026</time> 
+                                <p class="small mb-0">Submissions for network routing 
+and security group preferences close Monday at 17:00 IST.</p> 
+                            </article> 
+                            <article class="p-3 bg-light border-start border-warning 
+border-4 rounded-end"> 
+                                <h3 class="h6 fw-bold text-dark mb-1">Terminal 
+Assessment Dates</h3> 
+                                <time class="d-block small text-muted mb-2" 
+datetime="2026-11-28">November 28, 2026</time> 
+                                <p class="small mb-0">Admit verification certificates 
+are accessible through the academic evaluation tab.</p> 
+                            </article> 
+                        </div> 
+                    </div> 
+                </section> 
+ 
+                <aside class="card border-0 shadow-sm rounded-3 text-center" aria-
+label="Student Profile Snapshot"> 
+                    <div class="card-body p-4 py-5"> 
+                        <div class="mb-3" aria-hidden="true"> 
+                            <span class="profile-avatar">👩💻</span> 
+                        </div> 
+                        <h3 class="h5 fw-bold text-dark mb-1">Kavisha Pandey</h3> 
+                        <p class="small text-muted mb-3">B.E. Computer Science &amp; 
+Engineering</p> 
+                        <hr class="my-3 opacity-25"> 
+                        <div class="text-start small"> 
+                            <div class="d-flex justify-content-between mb-2"> 
+                                <span class="fw-semibold text-muted">Roll 
+Number:</span> 
+                                <span class="text-dark fw-bold">CU-2026-CSE88</span> 
+                            </div> 
+                            <div class="d-flex justify-content-between"> 
+                                <span class="fw-semibold text-muted">Portal 
+Status:</span> 
+                                <span class="badge bg-success text-white fw-
+bold">Verified Active</span> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </aside> 
+ 
+            </div> 
+ 
+        </div> 
+    </main> 
+ 
+    <footer class="bg-dark text-muted py-4 mt-auto border-top border-warning border-4"> 
+        <div class="container text-center"> 
+            <p class="small mb-1">&copy; 2026 Chitkara University. All Rights 
+Reserved.</p> 
+            <address class="small mb-0">Chandigarh-Patiala National Highway, Punjab, 
+India | Email: support@chitkara.edu</address> 
+        </div> 
+    </footer> 
+ 
+    <script 
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></sc
+ript> 
+    <script> 
+        function showStatus(message, type) { 
+            const alertBox = document.getElementById("status-box"); 
+            alertBox.className = `alert alert-${type === "error" ? "danger" : "info"} 
+rounded-3 py-3 d-block`; 
+            alertBox.textContent = message; 
+            alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" }); 
+        } 
+ 
+        function handleTicketSubmit(event) { 
+            event.preventDefault(); 
+            const nameInput = document.getElementById("student-name").value.trim(); 
+            const emailInput = document.getElementById("student-email").value.trim(); 
+            const msgInput = document.getElementById("ticket-msg").value.trim(); 
+            const categorySelect = document.getElementById("ticket-type"); 
+            const categoryLabel = 
+categorySelect.options[categorySelect.selectedIndex].text; 
+ 
+            if (!nameInput || !emailInput || !msgInput) { 
+                showStatus("Validation Error: Please fill in all mandatory fields 
+before submission.", "error"); 
+                return; 
+            } 
+ 
+            const confirmationMsg = `Ticket submitted successfully. Reference 
+registered under "${categoryLabel}". Confirmation dispatched to ${emailInput}.`; 
+            showStatus(confirmationMsg, "success"); 
+            document.getElementById("ticket-msg").value = ""; 
+        } 
+    </script> 
+</body> 
+</html> 
+Output Screenshot:

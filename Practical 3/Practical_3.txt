@@ -1,0 +1,90 @@
+Practical 3
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, <article>, <aside> and <footer>.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 3. 
+Aim: Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, 
+<article>, <aside> and <footer>. 
+ 
+Program:  
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Department of CSE</title> 
+<style> 
+body { font-family: sans-serif; margin: 0; padding: 1rem; line-height: 1.5; background: #f4f4f4; color: #222; } 
+header, nav, footer { text-align: center; } 
+nav a { margin: 0 0.5rem; text-decoration: none; color: #036; font-weight: bold; } 
+.wrap { display: flex; gap: 1rem; max-width: 900px; margin: 1rem auto; } 
+main { flex: 2; } 
+aside { flex: 1; height: fit-content; } 
+section, article, aside { background: #fff; padding: 0.8rem; margin-bottom: 0.8rem; border: 1px solid #ccc; } 
+article { border-left: 3px solid #036; } 
+@media (max-width: 600px) { .wrap { flex-direction: column; } } 
+</style> 
+</head> 
+<body> 
+ 
+<header> 
+  <h1>Department of Computer Science &amp; Engineering</h1> 
+  <p>Academic Excellence &bull; Systems &bull; Research</p> 
+</header> 
+ 
+<nav> 
+  <a href="#about">About</a> 
+  <a href="#programs">Programs</a> 
+  <a href="#research">Research</a> 
+  <a href="#notices">Notices</a> 
+</nav> 
+ 
+<div class="wrap"> 
+  <main> 
+    <section id="about"> 
+      <h2>About Us</h2> 
+      <p>Providing core education in software development, computing fundamentals, and systems architecture.</p> 
+    </section> 
+ 
+    <section id="programs"> 
+      <h2>Academic Programs</h2> 
+      <article> 
+        <h3>B.E. Computer Science</h3> 
+        <p>Core curriculum in data structures, algorithms, and networks.</p> 
+      </article> 
+      <article> 
+        <h3>Systems &amp; Security</h3> 
+        <p>Specialization in Linux systems, kernel development, and cybersecurity.</p> 
+      </article> 
+    </section> 
+ 
+    <section id="research"> 
+      <h2>Research Spotlight</h2> 
+      <article> 
+        <h3>Kernel Profiling &amp; Edge Clusters</h3> 
+        <p>Investigation into low-latency memory scheduling and distributed compute nodes.</p> 
+      </article> 
+    </section> 
+  </main> 
+ 
+  <aside id="notices"> 
+    <h2>Notice Board</h2> 
+    <ul> 
+      <li>Lab maintenance scheduled for Saturday at 22:00.</li> 
+      <li>Annual coding competition registrations open.</li> 
+    </ul> 
+  </aside> 
+</div> 
+ 
+<footer> 
+  <p>&copy; 2025 Department of CSE | <a href="#about">Back to Top</a></p> 
+</footer> 
+ 
+</body> 
+</html> 
+Output Screenshot:

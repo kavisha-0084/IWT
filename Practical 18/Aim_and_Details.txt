@@ -1,0 +1,8 @@
+Practical 18
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+Aim:
+Develop a Web Page Layout using Bootstrap Grid System and Utility Classes.
+
+Refer to Practical_18.txt for the full experiment details, procedure, program notes and record text.

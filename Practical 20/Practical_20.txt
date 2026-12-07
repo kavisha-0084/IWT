@@ -1,0 +1,241 @@
+Practical 20
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+A college website has been developed using HTML5 and CSS3, but some elements are incorrectly aligned, links are not working, and the webpage contains HTML and CSS errors. Identify and correct the errors using Browser Developer Tools and validate the corrected HTML and CSS code.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 20. 
+Aim: A college website has been developed using HTML5 and CSS3, but some elements are incorrectly aligned, links 
+are not working, and the webpage contains HTML and CSS errors. Identify and correct the errors using Browser 
+Developer Tools and validate the corrected HTML and CSS code. 
+Program: 
+Corrected html code 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>University Portal | Home</title> 
+    <link 
+rel="icon" 
+type="image/svg+xml" 
+href="data:image/svg+xml,<svg 
+xmlns='http://www.w3.org/2000/svg' 
+viewBox='0 
+100 
+100'><text 
+y='.9em' 
+font-
+size='90'>🎓</text></svg>"> 
+    <link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+ 
+    <header> 
+        <div class="nav-container"> 
+            <a href="#" class="logo">🎓 ChitkaraPortal</a> 
+            <nav aria-label="Main Navigation"> 
+                <ul> 
+                    <li><a href="#dashboard">Dashboard</a></li> 
+                    <li><a href="#academics">Academics</a></li> 
+                    <li><a href="#contact">Support</a></li> 
+                </ul> 
+            </nav> 
+        </div> 
+    </header> 
+ 
+    <main class="grid" id="dashboard"> 
+        <section id="academics"> 
+            <h2>Academic Services</h2> 
+            <div class="links"> 
+                <a href="#timetable" class="card-btn">Timetable</a> 
+                <a href="#fees" class="card-btn">Fees</a> 
+                <a href="#grades" class="card-btn">Grades</a> 
+            </div> 
+        </section> 
+ 
+        <section id="contact"> 
+            <h2>Helpdesk Support</h2> 
+            <form id="support-form"> 
+                <div class="form-g"> 
+                    <label for="name">Full Name</label> 
+                    <input type="text" id="name" required value="Kavisha Pandey"> 
+                </div> 
+                <div class="form-g"> 
+                    <label for="email">Official Email</label> 
+                    <input type="email" id="email" required value="kavisha.cs@chitkara.edu"> 
+                </div> 
+                <div class="form-g"> 
+                    <label for="msg">Message</label> 
+                    <textarea id="msg" rows="4" required></textarea> 
+                </div> 
+                <button type="submit" class="submit">Submit Request</button> 
+            </form> 
+        </section> 
+    </main> 
+ 
+    <footer> 
+        <p>&copy; 2026 Chitkara University. All Rights Reserved.</p> 
+    </footer> 
+</body> 
+</html> 
+ 
+Corrected CSS 
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+} 
+ 
+body { 
+    font-family: system-ui, sans-serif; 
+    line-height: 1.6; 
+    color: #1e293b; 
+    background-color: #f8fafc; 
+} 
+ 
+header { 
+    background-color: #0f172a; 
+    color: white; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+} 
+ 
+.nav-container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 1rem 2rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+} 
+ 
+.logo { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    color: white; 
+    text-decoration: none; 
+} 
+ 
+nav ul { 
+    list-style: none; 
+    display: flex; 
+    gap: 2rem; 
+} 
+ 
+nav a { 
+    color: #cbd5e1; 
+    text-decoration: none; 
+    font-weight: 500; 
+} 
+ 
+nav a:hover { 
+    color: #f59e0b; 
+} 
+ 
+.grid { 
+    max-width: 1200px; 
+    margin: 2rem auto; 
+    padding: 0 2rem; 
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 2rem; 
+} 
+ 
+section { 
+    background: white; 
+    border-radius: 12px; 
+    padding: 2rem; 
+    border: 1px solid #cbd5e1; 
+} 
+ 
+h2 { 
+    color: #0f172a; 
+    font-size: 1.4rem; 
+    margin-bottom: 1.25rem; 
+    border-bottom: 2px solid #cbd5e1; 
+    padding-bottom: 0.5rem; 
+} 
+ 
+.links { 
+    display: flex; 
+    gap: 1rem; 
+} 
+ 
+.card-btn { 
+    flex: 1; 
+    background-color: #f1f5f9; 
+    border: 2px solid #cbd5e1; 
+    border-radius: 8px; 
+    padding: 1.25rem; 
+    text-align: center; 
+    text-decoration: none; 
+    color: #0f172a; 
+    font-weight: 600; 
+} 
+ 
+.card-btn:hover { 
+    border-color: #d97706; 
+    background-color: #fffbeb; 
+} 
+ 
+.form-g { 
+    margin-bottom: 1.25rem; 
+} 
+ 
+label { 
+    display: block; 
+    font-weight: 600; 
+    font-size: 0.95rem; 
+    margin-bottom: 0.4rem; 
+} 
+ 
+input, textarea { 
+    width: 100%; 
+    padding: 0.75rem; 
+    border: 2px solid #cbd5e1; 
+    border-radius: 6px; 
+    font-family: inherit; 
+    font-size: 1rem; 
+} 
+ 
+input:focus, textarea:focus { 
+    outline: none; 
+    border-color: #2563eb; 
+} 
+.submit { 
+    background-color: #d97706; 
+    color: white; 
+    border: none; 
+    padding: 0.9rem 1.5rem; 
+    border-radius: 6px; 
+    font-weight: 700; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    width: 100%; 
+} 
+ 
+.submit:hover { 
+    background-color: #b45309; 
+} 
+ 
+footer { 
+    background-color: #0f172a; 
+    color: #cbd5e1; 
+    padding: 2rem; 
+    text-align: center; 
+    margin-top: auto; 
+} 
+@media (max-width: 900px) { 
+    .grid { 
+        grid-template-columns: 1fr; 
+    } 
+    .links { 
+        flex-direction: column; 
+    } 
+} 
+Output Screenshot:

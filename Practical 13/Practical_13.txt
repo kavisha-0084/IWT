@@ -1,0 +1,65 @@
+Practical 13
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 13. 
+Aim: Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS 
+box-sizing property. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Product Card</title> 
+    <style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; } 
+        body { font-family: system-ui, sans-serif; background-color: #f1f5f9; color: #1e293b; min-height: 
+100vh; display: flex; justify-content: center; align-items: center; padding: 2rem; } 
+        .card { width: 380px; height: 520px; border: 2px solid #cbd5e1; border-radius: 16px; background-
+color: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: 
+column; margin: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; } 
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-color: 
+#d97706; } 
+        .head { width: 100%; height: 200px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 
+100%); display: flex; justify-content: center; align-items: center; color: #f59e0b; font-size: 5rem; border-
+bottom: 4px solid #d97706; } 
+        .body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; } 
+        .badge { background-color: #fef3c7; color: #b45309; font-size: 0.75rem; font-weight: 700; text-
+transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 20px; align-self: flex-start; margin-bottom: 
+0.75rem; } 
+        .title { font-size: 1.35rem; color: #0f172a; font-weight: 800; line-height: 1.3; margin-bottom: 0.5rem; } 
+        .desc { font-size: 0.9rem; color: #475569; line-height: 1.5; margin-bottom: auto; } 
+        .foot { padding: 1rem 1.5rem 1.5rem 1.5rem; border-top: 1px solid #cbd5e1; display: flex; justify-
+content: space-between; align-items: center; } 
+        .price { font-size: 1.5rem; font-weight: 800; color: #0f172a; } 
+        .price span { font-size: 0.8rem; color: #64748b; font-weight: 500; display: block; } 
+        .btn { background-color: #d97706; color: #ffffff; border: none; border-radius: 8px; padding: 0.75rem 
+1.25rem; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s; } 
+        .btn:hover { background-color: #b45309; } 
+    </style> 
+</head> 
+<body> 
+ 
+    <article class="card"> 
+        <div class="head" aria-hidden="true">💻</div> 
+        <div class="body"> 
+            <span class="badge">Computer Science</span> 
+            <h1 class="title">Mastering C Programming</h1> 
+            <p class="desc">A 12-week comprehensive university course covering basic control flow, functions, 
+memory pointers, structures, and arrays.</p> 
+        </div> 
+        <div class="foot"> 
+            <div class="price">₹4,999 <span>One-time Enrollment</span></div> 
+            <button type="button" class="btn">Enroll Now</button> 
+        </div> 
+    </article> 
+ 
+</body> 
+</html> 
+Output Screenshot:

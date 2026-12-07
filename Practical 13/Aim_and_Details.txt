@@ -1,0 +1,8 @@
+Practical 13
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+Aim:
+Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.
+
+Refer to Practical_13.txt for the full experiment details, procedure, program notes and record text.

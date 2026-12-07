@@ -1,0 +1,183 @@
+Practical 7
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other appropriate attributes.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 7. 
+Aim: Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, 
+minlength, maxlength, email, and other appropriate attributes. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Student Registration Portal</title> 
+<style> 
+body { font-family: sans-serif; background: #f1f5f9; padding: 1.5rem; margin: 0; } 
+.card { max-width: 580px; margin: auto; background: #fff; padding: 1.5rem; border-radius: 6px; border: 1px 
+solid #cbd5e1; } 
+h2 { margin: 0 0 1rem; color: #002b49; text-align: center; } 
+fieldset { border: 1px solid #cbd5e1; border-radius: 4px; padding: 1rem; margin-bottom: 1rem; } 
+legend { font-weight: bold; color: #002b49; } 
+.group { margin-bottom: 0.8rem; } 
+label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.2rem; } 
+.inline-lbl { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: normal; margin-right: 0.8rem; 
+} 
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="date"], 
+input[type="number"], select, textarea { 
+  width: 100%; box-sizing: border-box; padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 4px; 
+} 
+input:focus:invalid, textarea:focus:invalid { border-color: #ef4444; } 
+input:focus:valid, textarea:focus:valid { border-color: #22c55e; } 
+.row { display: flex; gap: 0.8rem; } 
+.row > div { flex: 1; } 
+.btn-bar { display: flex; justify-content: flex-end; gap: 0.5rem; } 
+button { padding: 0.5rem 1rem; border-radius: 4px; border: none; cursor: pointer; } 
+button[type="submit"] { background: #002b49; color: #fff; } 
+button[type="reset"] { background: #e2e8f0; } 
+</style> 
+</head> 
+<body> 
+ 
+<div class="card"> 
+  <h2>Student Registration</h2> 
+  <form action="/submit" method="POST"> 
+ 
+    <fieldset> 
+      <legend>Personal Details</legend> 
+      <div class="row group"> 
+        <div> 
+          <label for="fname">First Name</label> 
+          <input type="text" id="fname" name="fname" placeholder="First name" minlength="2" 
+maxlength="30" pattern="[A-Za-z]+" title="Only alphabetic characters permitted" required> 
+        </div> 
+        <div> 
+          <label for="lname">Last Name</label> 
+          <input type="text" id="lname" name="lname" placeholder="Last name" minlength="2" 
+maxlength="30" pattern="[A-Za-z]+" title="Only alphabetic characters permitted" required> 
+        </div> 
+      </div> 
+      <div class="row group"> 
+        <div> 
+          <label for="dob">Date of Birth</label> 
+          <input type="date" id="dob" name="dob" min="1995-01-01" max="2009-12-31" required> 
+        </div> 
+        <div> 
+          <label for="age">Age</label> 
+          <input type="number" id="age" name="age" min="16" max="35" placeholder="16-35" required> 
+        </div> 
+      </div> 
+      <div class="row group"> 
+        <div> 
+          <label for="email">Institutional Email</label> 
+          <input type="email" id="email" name="email" placeholder="name@college.edu" maxlength="50" 
+required> 
+        </div> 
+        <div> 
+          <label for="phone">Phone Number</label> 
+          <input type="tel" id="phone" name="phone" pattern="[6-9][0-9]{9}" maxlength="10" 
+placeholder="10 digits (6-9)" title="10-digit mobile number starting with 6, 7, 8, or 9" required> 
+        </div> 
+      </div> 
+      <div class="group"> 
+        <label>Gender</label> 
+        <label class="inline-lbl"><input type="radio" name="gender" value="f" required> Female</label> 
+        <label class="inline-lbl"><input type="radio" name="gender" value="m"> Male</label> 
+        <label class="inline-lbl"><input type="radio" name="gender" value="o"> Other</label> 
+      </div> 
+    </fieldset> 
+ 
+    <fieldset> 
+      <legend>Account Security</legend> 
+      <div class="row"> 
+        <div> 
+          <label for="pwd">Password</label> 
+  
+  
+  
+  
+  
+<input 
+type="password" 
+id="pwd" 
+name="pwd" 
+minlength="8" 
+maxlength="20" 
+pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,20}" title="Must contain at least 8 characters, including 
+uppercase, lowercase, and a number" required> 
+        </div> 
+        <div> 
+          <label for="cpwd">Confirm Password</label> 
+          <input type="password" id="cpwd" name="cpwd" minlength="8" maxlength="20" required> 
+        </div> 
+      </div> 
+    </fieldset> 
+ 
+    <fieldset> 
+      <legend>Academic Information</legend> 
+      <div class="row group"> 
+        <div> 
+          <label for="program">Program</label> 
+          <select id="program" name="program" required> 
+            <option value="" disabled selected>Select program</option> 
+            <option value="be_cse">B.E. CSE</option> 
+            <option value="be_ai">B.E. CSE (AI/ML)</option> 
+            <option value="bca">BCA</option> 
+            <option value="mca">MCA</option> 
+          </select> 
+        </div> 
+        <div> 
+          <label for="sem">Semester</label> 
+          <select id="sem" name="sem" required> 
+            <option value="" disabled selected>Select semester</option> 
+            <option value="1">Sem 1</option> 
+            <option value="2">Sem 2</option> 
+            <option value="3">Sem 3</option> 
+            <option value="4">Sem 4</option> 
+          </select> 
+        </div> 
+      </div> 
+      <div class="group"> 
+        <label>Clubs</label> 
+        <label class="inline-lbl"><input type="checkbox" name="club" value="coding"> Coding</label> 
+        <label class="inline-lbl"><input type="checkbox" name="club" value="robotics"> Robotics</label> 
+        <label class="inline-lbl"><input type="checkbox" name="club" value="sports"> Sports</label> 
+      </div> 
+      <div class="group"> 
+        <label for="address">Address</label> 
+  
+  
+  
+  
+<textarea 
+id="address" 
+name="address" 
+rows="2" 
+minlength="10" 
+maxlength="150" 
+placeholder="Permanent address (10-150 characters)..." required></textarea> 
+      </div> 
+    </fieldset> 
+ 
+    <div class="group"> 
+      <label class="inline-lbl"> 
+        <input type="checkbox" name="agree" required> I confirm that all provided details are correct. 
+      </label> 
+    </div> 
+ 
+    <div class="btn-bar"> 
+      <button type="reset">Clear</button> 
+      <button type="submit">Submit</button> 
+    </div> 
+ 
+  </form> 
+</div> 
+ 
+</body> 
+</html> 
+Output Screenshot:

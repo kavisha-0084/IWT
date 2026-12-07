@@ -1,0 +1,288 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Chitkara University | CSE Dashboard</title> 
+    <link 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/style.css" 
+rel="stylesheet" 
+integrity="sha384-
+QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+crossorigin="anonymous"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"> 
+    <style> 
+        :root { --bs-primary: #d97706; --bs-primary-rgb: 217, 119, 6; } 
+        .bg-primary { background-color: var(--bs-primary) !important; } 
+        .text-primary { color: var(--bs-primary) !important; } 
+        .btn-primary { background-color: var(--bs-primary) !important; border-color: var(--bs-primary) 
+!important; } 
+        .btn-primary:hover { background-color: #b45309 !important; border-color: #b45309 !important; } 
+        .btn-outline-primary { color: var(--bs-primary) !important; border-color: var(--bs-primary) !important; 
+} 
+        .btn-outline-primary:hover { background-color: var(--bs-primary) !important; color: #fff !important; } 
+        .card { transition: transform 0.2s, box-shadow 0.2s; } 
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important; } 
+    </style> 
+</head> 
+<body class="bg-light min-vh-100 d-flex flex-column text-secondary"> 
+ 
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm py-3"> 
+        <div class="container"> 
+            <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" href="#"> 
+
+115 
+ 
+                <span class="fs-3">🎓</span> Chitkara <span class="text-primary">Portal</span> 
+            </a> 
+            <button 
+class="navbar-toggler" 
+type="button" 
+data-bs-toggle="collapse" 
+data-bs-
+target="#navbarContent" 
+aria-controls="navbarContent" 
+aria-expanded="false" 
+aria-label="Toggle 
+navigation"> 
+                <span class="navbar-toggler-icon"></span> 
+            </button> 
+            <div class="collapse navbar-collapse" id="navbarContent"> 
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2"> 
+                    <li 
+class="nav-item"><a 
+class="nav-link 
+active 
+fw-semibold" 
+aria-current="page" 
+href="#dashboard">Dashboard</a></li> 
+                    <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li> 
+                    <li class="nav-item"><a class="nav-link" href="#notices">Notices</a></li> 
+                    <li class="nav-item"><a class="nav-link" href="#contact">Support</a></li> 
+                    <li class="nav-item ms-lg-2"><button class="btn btn-outline-primary btn-sm px-4 fw-bold" 
+onclick="alert('Session logged out securely!')">Logout</button></li> 
+                </ul> 
+            </div> 
+        </div> 
+    </nav> 
+ 
+    <div class="bg-dark text-white py-5 shadow-inner" id="dashboard" style="background: linear-
+gradient(135deg, #1e293b 0%, #0f172a 100%);"> 
+        <div class="container py-4"> 
+            <div class="row align-items-center g-4"> 
+                <div class="col-md-8 text-center text-md-start"> 
+                    <span class="badge bg-primary px-3 py-2 fs-7 mb-3 text-uppercase fw-bold tracking-
+wider">Fall Semester 2026</span> 
+                    <h1 class="display-4 fw-black text-white mb-2">Welcome Back, Kavisha!</h1> 
+                    <p class="lead text-muted mb-0">Your command center for academic performance tracking, 
+lab allocations, and support portals.</p> 
+                </div> 
+                <div class="col-md-4 text-center text-md-end"> 
+
+116 
+ 
+                    <div class="bg-white bg-opacity-10 d-inline-block p-3 rounded-circle border border-white 
+border-opacity-10"> 
+                        <span style="font-size: 4rem;">👩💻</span> 
+                    </div> 
+                </div> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    <main class="container my-5 flex-grow-1"> 
+        <div class="row g-4"> 
+             
+            <div class="col-lg-8"> 
+                 
+                <section class="mb-5" id="courses"> 
+                    <h2 class="h4 fw-bold text-dark mb-4 pb-2 border-bottom d-flex align-items-center gap-2"> 
+                        <span>📊</span> Academic Progress 
+                    </h2> 
+                    <div class="row g-3"> 
+                        <div class="col-sm-6 col-md-4"> 
+                            <div class="card h-100 border-0 shadow-sm rounded-3"> 
+                                <div class="card-body p-4 text-center"> 
+                                    <div class="text-primary fs-2 mb-2">🕒</div> 
+                                    <h3 class="h6 fw-bold text-dark mb-1">Class Timetable</h3> 
+                                    <p class="small text-muted mb-3">View class schedules and room mappings.</p> 
+                                    <button 
+class="btn 
+btn-sm 
+btn-outline-primary 
+w-100 
+fw-bold" 
+onclick="alert('Success: Loading Timetable...')">View Calendar</button> 
+                                </div> 
+                            </div> 
+                        </div> 
+                        <div class="col-sm-6 col-md-4"> 
+                            <div class="card h-100 border-0 shadow-sm rounded-3"> 
+
+117 
+ 
+                                <div class="card-body p-4 text-center"> 
+                                    <div class="text-primary fs-2 mb-2">💳</div> 
+                                    <h3 class="h6 fw-bold text-dark mb-1">Semester Fees</h3> 
+                                    <p class="small text-muted mb-3">Pay academic dues and download receipts.</p> 
+                                    <button 
+class="btn 
+btn-sm 
+btn-outline-primary 
+w-100 
+fw-bold" 
+onclick="alert('Success: Launching Payment Gateway...')">Pay Dues</button> 
+                                </div> 
+                            </div> 
+                        </div> 
+                        <div class="col-sm-12 col-md-4"> 
+                            <div class="card h-100 border-0 shadow-sm rounded-3"> 
+                                <div class="card-body p-4 text-center"> 
+                                    <div class="text-primary fs-2 mb-2">✅</div> 
+                                    <h3 class="h6 fw-bold text-dark mb-1">Grades &amp; GPA</h3> 
+                                    <p class="small text-muted mb-3">Check SGPA, CGPA, and final course 
+reports.</p> 
+                                    <button 
+class="btn 
+btn-sm 
+btn-outline-primary 
+w-100 
+fw-bold" 
+onclick="alert('Success: Fetching Grade Card...')">Check GPA</button> 
+                                </div> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </section> 
+<section id="contact"> 
+                    <h2 class="h4 fw-bold text-dark mb-4 pb-2 border-bottom d-flex align-items-center gap-2"> 
+                        <span>📬</span> Helpdesk &amp; Inquiry Portal 
+                    </h2> 
+                    <div class="card border-0 shadow-sm rounded-3"> 
+                        <div class="card-body p-4 p-md-5"> 
+                            <form onsubmit="event.preventDefault(); alert('Success: Your inquiry has been logged! 
+our helpdesk team will contact you shortly.');"> 
+                                <div class="row g-3"> 
+                                    <div class="col-md-6"> 
+
+118 
+ 
+                                        <label 
+for="name" 
+class="form-label 
+small 
+fw-bold 
+text-dark">Student 
+Name</label> 
+                                        <input type="text" class="form-control" id="name" required value="Kavisha 
+Pandey"> 
+                                    </div> 
+                                    <div class="col-md-6"> 
+                                        <label for="email" class="form-label small fw-bold text-dark">University 
+Email</label> 
+                                        <input 
+type="email" 
+class="form-control" 
+id="email" 
+required 
+value="kavisha.cs@chitkara.edu"> 
+                                    </div> 
+                                    <div class="col-12"> 
+                                        <label 
+for="type" 
+class="form-label 
+small 
+fw-bold 
+text-dark">Inquiry 
+Category</label> 
+                                        <select class="form-select" id="type"> 
+                                            <option>End-Semester Exam Registration</option> 
+                                            <option>Hostel &amp; Accommodation Services</option> 
+                                            <option>Academic Syllabus &amp; Lab Allocations</option> 
+                                        </select> 
+                                    </div> 
+                                    <div class="col-12"> 
+                                        <label for="message" class="form-label small fw-bold text-dark">Message</label> 
+                                        <textarea class="form-control" id="message" rows="4" placeholder="Describe 
+your concern in detail..." required></textarea> 
+                                    </div> 
+                                    <div class="col-12 mt-4"> 
+                                        <button type="submit" class="btn btn-primary w-100 py-2.5 fw-bold text-
+white">Submit Support Ticket</button> 
+                                    </div> 
+                                </div> 
+                            </form> 
+                        </div> 
+                    </div> 
+                </section> 
+
+119 
+ 
+</div> 
+<div class="col-lg-4" id="notices"> 
+<div class="card border-0 shadow-sm rounded-3 mb-4"> 
+                    <div class="card-body p-4"> 
+                        <h2 class="h5 fw-bold text-dark mb-4 d-flex align-items-center gap-2"> 
+                            <span>🔔</span> Campus Notices 
+                        </h2> 
+                        <div class="d-flex flex-column gap-3"> 
+                            <article class="p-3 bg-light border-start border-primary border-4 rounded-end"> 
+                                <h3 class="h6 fw-bold text-dark mb-1">Winter Semester Labs Open</h3> 
+                                <time class="d-block small text-muted mb-2" datetime="2026-12-05">December 5, 
+2026</time> 
+                                <p class="small mb-0">Submit lab group preferences for network security and database 
+modules by Monday.</p> 
+                            </article> 
+                            <article class="p-3 bg-light border-start border-primary border-4 rounded-end"> 
+                                <h3 class="h6 fw-bold text-dark mb-1">End-Term Exam Schedule</h3> 
+                                <time class="d-block small text-muted mb-2" datetime="2026-11-28">November 28, 
+2026</time> 
+                                <p class="small mb-0">Download official hall tickets and verify your seating 
+arrangements from the Academics tab.</p> 
+                            </article> 
+                        </div> 
+                    </div> 
+                </div> 
+                    <div class="card border-0 shadow-sm rounded-3 text-center"> 
+                    <div class="card-body p-4 py-5"> 
+                        <div class="mb-3"> 
+                            <span class="fs-1">👩💻</span> 
+                        </div> 
+                        <h3 class="h5 fw-bold text-dark mb-1">Kavisha Pandey</h3> 
+                        <p class="small text-muted mb-3">B.E. Computer Science &amp; Eng.</p> 
+                        <hr class="my-3 text-muted opacity-25"> 
+
+120 
+ 
+                        <div class="text-start small"> 
+                            <div class="d-flex justify-content-between mb-2"> 
+                                <span class="fw-semibold text-muted">ID Number:</span> 
+                                <span class="text-dark fw-bold">CU-2026-CSE88</span> 
+                            </div> 
+                            <div class="d-flex justify-content-between"> 
+                                <span class="fw-semibold text-muted">Portal Status:</span> 
+                                <span class="badge bg-success text-white fw-bold">Active</span> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+          </div> 
+       </div> 
+    </main> 
+<footer class="bg-dark text-muted py-4 mt-auto border-top border-primary border-4"> 
+        <div class="container text-center"> 
+            <p class="small mb-1">&copy; 2026 Chitkara University. All Rights Reserved.</p> 
+            <address class="small mb-0">Chandigarh-Patiala National Highway, Punjab, India | Email: <a 
+href="mailto:support@chitkara.edu" 
+class="text-primary 
+text-decoration-
+none">support@chitkara.edu</a></address> 
+        </div> 
+    </footer> 
+ 
+    <script 
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+crossorigin="anonymous"></script> 
+</body> 
+</html>

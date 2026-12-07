@@ -1,0 +1,187 @@
+Practical 22
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Deploy a tested and optimized static website on GitHub Pages. Create and configure the repository, upload the required website files. 1. Objective The objective of this laboratory exercise is to deploy a tested, responsive, and performance-optimized static web portal to a production environment using GitHub Pages. Key learning outcomes include: 1. Initializing and structuring a local source control repository using Git. 2. Managing remote upstream repositories on GitHub. 3. Configuring automated static site publishing branches and build sources within GitHub Pages. 4. Verifying relative file path resolution, asset delivery, and SSL/TLS deployment in a live public hosting environment. 2. Tools and System Environment The deployment pipeline utilizes standard source control management and hosting utilities:  Version Control System: Git (Command-Line Interface / Shell)  Remote Repository Host: GitHub (https://github.com)  Hosting Platform: GitHub Pages (Automated static asset delivery via CDN)  Local Web Stack Assets: o index.html (Primary structural entry point) o css/style.min.css (Optimized, minified production stylesheet) o assets/ (WebP/AVIF compressed images, vector graphics, and icons)  Terminal Environment: Unix Shell / PowerShell / Git Bash 3. Pre-Deployment Integrity Verification Before staging files for public hosting, the following architectural conditions must be satisfied to prevent runtime failures on static hosting servers: 3.1 Entry Point Validation GitHub Pages requires the default root document to be strictly named index.html (all lowercase). If the file is named Index.html, home.html, or portal.html, the HTTP server returns a 404 Not Found error upon navigating to the root URL. 3.2 Relative Asset Addressing Production hosting environments often serve repositories under a subpath (e.g., username.github.io/repo-name/). Absolute root paths such as /css/style.css or /assets/image.webp fail because the browser requests them from the domain apex (username.github.io/css/style.css). All asset pathways must utilize document-relative paths: 145 <!-- Incorrect: Breaks when deployed to subfolder directories --> <link rel="stylesheet" href="/style.css"> <img src="/assets/hero.webp" alt="Campus"> <!-- Correct: Resolves relative to current directory level --> <link rel="stylesheet" href="./style.css"> <img src="./assets/hero.webp" alt="Campus"> 3.3 Case-Sensitive File References Unlike local Windows environments, GitHub Pages runs on Linux-based container infrastructure where file names are strictly case-sensitive. References to Assets/Logo.PNG fail if the actual directory and file on disk are assets/logo.png. 4. Step-by-Step Deployment Procedure Method A: Command-Line Interface Deployment (Standard Engineering Workflow) Step 1: Initialize Local Git Repository Open a terminal in the root directory containing your website files and execute: # Navigate to the project root directory cd path/to/college-event-portal # Initialize a new Git repository git init -b main Step 2: Configure Staging and Initial Commit Verify file status and stage all required production assets: # Verify current untracked files git status # Stage all files in the directory git add . # Create the initial baseline commit git commit -m "Initial release: responsive college portal with optimized assets" Step 3: Create Remote Repository on GitHub 1. Log in to your GitHub account. 2. In the top-right corner, select + → New repository. 3. Set the Repository name (e.g., college-event-portal). 4. Set visibility to Public (required for free-tier GitHub Pages hosting). 5. Leave "Add a README file", ".gitignore", and license options unchecked (since the local repository is already initialized). 6. Click Create repository. Step 4: Link Remote Repository and Push Files Copy the remote repository URL provided by GitHub and execute: # Link local repository to the GitHub remote target git remote add origin https://github.com/<username>/college-event-portal.git 146 # Verify the remote connection git remote -v # Push the committed code to the primary upstream branch git push -u origin main Method B: Web Browser Interface Deployment (Alternative GUI Workflow) For environments where local Git CLI access is restricted: 1. Create a new public repository on GitHub named college-event-portal. 2. On the empty repository initialization screen, click the link titled "uploading an existing file". 3. Drag and drop index.html, along with any accompanying subdirectories (css/, assets/), into the upload zone. 4. In the Commit changes box at the bottom: o Provide a concise commit title: Initial deployment of static portal. o Ensure "Commit directly to the main branch" is selected. 5. Click Commit changes to process the upload. 5. GitHub Pages Configuration Once files exist on the remote repository, enable the static hosting service: Repository Page -> Settings -> Pages (Left Sidebar) 1. Source Configuration: Under "Build and deployment" → "Source", select Deploy from a branch. 2. Branch Selection: o Select branch: main o Select folder: / (root) 3. Save Settings: Click Save. 4. Enforce HTTPS: Ensure the checkbox labeled Enforce HTTPS is selected. This provisions a free TLS certificate via Let's Encrypt to ensure transport security. +-------------------------------------------------------------+ | Build and deployment | | Source: [ Deploy from a branch v ] | | | | Branch: [ main v ] / [ / (root) v ] [Save] | | | | [x] Enforce HTTPS | +-------------------------------------------------------------+ 6. Verification and Diagnostics 6.1 Deployment Tracking via GitHub Actions GitHub automatically initiates a build and deployment workflow upon saving Pages settings. 1. Click the Actions tab on your repository navigation bar. 2. Locate the active workflow labeled pages build and deployment. 147 3. Confirm that the status icon transitions from an amber progress indicator to a green checkmark (Success). 6.2 Target Deployment URL Structure Once completed, GitHub Pages exposes the site through a deterministic public URL: URL=https://⟨username⟩.github.io/⟨repository-name⟩/ Example: https://kavisha-pandey.github.io/college-event-portal/ 6.3 Common Post-Deployment Errors and Resolutions Symptom Root Cause Technical Correction HTTP 404 Error Default document missing or misnamed Rename entry HTML file to exactly index.html. Unstyled HTML (Missing CSS) Absolute path resolution failure Change /style.css to ./style.css or relative subpaths. Broken Image Icons Linux case-sensitivity discrepancy Standardize disk file names and HTML tags to lowercase. Stale Page Updates Aggressive CDN/Browser caching Perform a hard refresh using Ctrl + F5 or Cmd + Shift + R. 7. Ongoing Maintenance Workflow When updates or modifications are implemented in the project codebase, synchronize the changes to the live website by executing: # Stage modified documents git add index.html style.css # Commit changes with descriptive semantic message git commit -m "Update schedule timetable and speaker profiles" # Push to origin git push origin main GitHub Pages automatically triggers a redeployment workflow upon detecting the new commit on the main branch, updating the live site within 60 to 90 seconds. 8. Conclusion Static site hosting via GitHub Pages provides a zero-maintenance, globally distributed delivery platform for frontend applications. By enforcing strict file naming conventions, relative path addressing, and automated branch deployment rules, static web projects can be published, maintained, and verified with enterprise- grade uptime and automated SSL security. 148 Output Screenshot: 149
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 22. 
+Aim: Deploy a tested and optimized static website on GitHub Pages. Create and configure the repository, upload 
+the required website files. 
+1. Objective 
+The objective of this laboratory exercise is to deploy a tested, responsive, and performance-optimized static 
+web portal to a production environment using GitHub Pages. Key learning outcomes include: 
+1. Initializing and structuring a local source control repository using Git. 
+2. Managing remote upstream repositories on GitHub. 
+3. Configuring automated static site publishing branches and build sources within GitHub Pages. 
+4. Verifying relative file path resolution, asset delivery, and SSL/TLS deployment in a live public 
+hosting environment. 
+ 
+2. Tools and System Environment 
+The deployment pipeline utilizes standard source control management and hosting utilities: 
+ 
+Version Control System: Git (Command-Line Interface / Shell) 
+ 
+Remote Repository Host: GitHub (https://github.com) 
+ 
+Hosting Platform: GitHub Pages (Automated static asset delivery via CDN) 
+ 
+Local Web Stack Assets: 
+o 
+index.html (Primary structural entry point) 
+o 
+css/style.min.css (Optimized, minified production stylesheet) 
+o 
+assets/ (WebP/AVIF compressed images, vector graphics, and icons) 
+ 
+Terminal Environment: Unix Shell / PowerShell / Git Bash 
+ 
+3. Pre-Deployment Integrity Verification 
+Before staging files for public hosting, the following architectural conditions must be satisfied to prevent 
+runtime failures on static hosting servers: 
+3.1 Entry Point Validation 
+GitHub Pages requires the default root document to be strictly named index.html (all lowercase). If the file 
+is named Index.html, home.html, or portal.html, the HTTP server returns a 404 Not Found error upon 
+navigating to the root URL. 
+3.2 Relative Asset Addressing 
+Production hosting environments often serve repositories under a subpath (e.g., 
+username.github.io/repo-name/). Absolute root paths such as /css/style.css or 
+/assets/image.webp fail because the browser requests them from the domain apex 
+(username.github.io/css/style.css). 
+All asset pathways must utilize document-relative paths: 
+<!-- Incorrect: Breaks when deployed to subfolder directories --> 
+<link rel="stylesheet" href="/style.css"> 
+<img src="/assets/hero.webp" alt="Campus"> 
+ 
+<!-- Correct: Resolves relative to current directory level --> 
+<link rel="stylesheet" href="./style.css"> 
+<img src="./assets/hero.webp" alt="Campus"> 
+3.3 Case-Sensitive File References 
+Unlike local Windows environments, GitHub Pages runs on Linux-based container infrastructure where file 
+names are strictly case-sensitive. References to Assets/Logo.PNG fail if the actual directory and file on disk 
+are assets/logo.png. 
+ 
+4. Step-by-Step Deployment Procedure 
+Method A: Command-Line Interface Deployment (Standard Engineering Workflow) 
+Step 1: Initialize Local Git Repository 
+Open a terminal in the root directory containing your website files and execute: 
+# Navigate to the project root directory 
+cd path/to/college-event-portal 
+ 
+# Initialize a new Git repository 
+git init -b main 
+Step 2: Configure Staging and Initial Commit 
+Verify file status and stage all required production assets: 
+# Verify current untracked files 
+git status 
+ 
+# Stage all files in the directory 
+git add . 
+ 
+# Create the initial baseline commit 
+git commit -m "Initial release: responsive college portal with optimized assets" 
+Step 3: Create Remote Repository on GitHub 
+1. Log in to your GitHub account. 
+2. In the top-right corner, select + → New repository. 
+3. Set the Repository name (e.g., college-event-portal). 
+4. Set visibility to Public (required for free-tier GitHub Pages hosting). 
+5. Leave "Add a README file", ".gitignore", and license options unchecked (since the local repository 
+is already initialized). 
+6. Click Create repository. 
+Step 4: Link Remote Repository and Push Files 
+Copy the remote repository URL provided by GitHub and execute: 
+# Link local repository to the GitHub remote target 
+git remote add origin https://github.com/<username>/college-event-portal.git 
+# Verify the remote connection 
+git remote -v 
+ 
+# Push the committed code to the primary upstream branch 
+git push -u origin main 
+ 
+Method B: Web Browser Interface Deployment (Alternative GUI Workflow) 
+For environments where local Git CLI access is restricted: 
+1. Create a new public repository on GitHub named college-event-portal. 
+2. On the empty repository initialization screen, click the link titled "uploading an existing file". 
+3. Drag and drop index.html, along with any accompanying subdirectories (css/, assets/), into the 
+upload zone. 
+4. In the Commit changes box at the bottom: 
+o Provide a concise commit title: Initial deployment of static portal. 
+o Ensure "Commit directly to the main branch" is selected. 
+5. Click Commit changes to process the upload. 
+ 
+5. GitHub Pages Configuration 
+Once files exist on the remote repository, enable the static hosting service: 
+Repository Page -> Settings -> Pages (Left Sidebar) 
+1. Source Configuration: Under "Build and deployment" → "Source", select Deploy from a branch. 
+2. Branch Selection: 
+o Select branch: main 
+o Select folder: / (root) 
+3. Save Settings: Click Save. 
+4. Enforce HTTPS: Ensure the checkbox labeled Enforce HTTPS is selected. This provisions a free 
+TLS certificate via Let's Encrypt to ensure transport security. 
++-------------------------------------------------------------+ 
+| Build and deployment                                        | 
+| Source: [ Deploy from a branch                  v ]         | 
+|                                                             | 
+| Branch: [ main         v ]  / [ / (root)        v ]  [Save] | 
+|                                                             | 
+| [x] Enforce HTTPS                                           | 
++-------------------------------------------------------------+ 
+ 
+6. Verification and Diagnostics 
+6.1 Deployment Tracking via GitHub Actions 
+GitHub automatically initiates a build and deployment workflow upon saving Pages settings. 
+1. Click the Actions tab on your repository navigation bar. 
+2. Locate the active workflow labeled pages build and deployment. 
+3. Confirm that the status icon transitions from an amber progress indicator to a green checkmark 
+(Success). 
+6.2 Target Deployment URL Structure 
+Once completed, GitHub Pages exposes the site through a deterministic public URL: 
+URL=https://⟨username⟩.github.io/⟨repository-name⟩/ 
+Example: https://kavisha-pandey.github.io/college-event-portal/ 
+6.3 Common Post-Deployment Errors and Resolutions 
+Symptom 
+Root Cause 
+Technical Correction 
+HTTP 404 Error 
+Default document missing or 
+misnamed 
+Rename entry HTML file to exactly 
+index.html. 
+Unstyled HTML 
+(Missing CSS) 
+Absolute path resolution failure Change /style.css to ./style.css or 
+relative subpaths. 
+Broken Image Icons 
+Linux case-sensitivity 
+discrepancy 
+Standardize disk file names and HTML tags to 
+lowercase. 
+Stale Page Updates 
+Aggressive CDN/Browser 
+caching 
+Perform a hard refresh using Ctrl + F5 or Cmd 
++ Shift + R. 
+ 
+7. Ongoing Maintenance Workflow 
+When updates or modifications are implemented in the project codebase, synchronize the changes to the live 
+website by executing: 
+# Stage modified documents 
+git add index.html style.css 
+ 
+# Commit changes with descriptive semantic message 
+git commit -m "Update schedule timetable and speaker profiles" 
+ 
+# Push to origin 
+git push origin main 
+GitHub Pages automatically triggers a redeployment workflow upon detecting the new commit on the main 
+branch, updating the live site within 60 to 90 seconds. 
+ 
+8. Conclusion 
+Static site hosting via GitHub Pages provides a zero-maintenance, globally distributed delivery platform for 
+frontend applications. By enforcing strict file naming conventions, relative path addressing, and automated 
+branch deployment rules, static web projects can be published, maintained, and verified with enterprise-
+grade uptime and automated SSL security. 
+Output Screenshot:

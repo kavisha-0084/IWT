@@ -1,0 +1,144 @@
+Practical 15
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+A news portal needs to work across mobile phones, tablets, and desktops. Create a responsive webpage using viewport units, relative units, breakpoints, and media queries.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 15. 
+Aim: A news portal needs to work across mobile phones, tablets, and desktops. Create a responsive webpage using 
+viewport units, relative units, breakpoints, and media queries. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>PulseDaily | Global News Portal</title> 
+    <style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; } 
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; min-
+height: 100vh; } 
+        header { background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6); padding: 1.2rem 5vw; 
+display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-
+shadow: 0 4px 20px rgba(0,0,0,0.4); } 
+        .logo { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; letter-spacing: -1px; color: #fff; text-
+decoration: none; } 
+        nav { display: flex; gap: 1.5rem; } 
+        nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.3em 0.8em; 
+border-radius: 20px; background: rgba(255,255,255,0.15); transition: 0.2s; } 
+        nav a:hover { background: #fff; color: #0f172a; } 
+        .ticker { background: #f59e0b; color: #0f172a; padding: 0.5rem 5vw; font-weight: 700; font-size: 
+0.9rem; display: flex; gap: 1rem; align-items: center; } 
+        .container { width: 90vw; max-width: 1300px; margin: 4vh auto; display: grid; grid-template-columns: 
+2fr 1fr 1fr; gap: 1.5rem; } 
+        .card { border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: 
+space-between; min-height: 28vh; transition: transform 0.25s; box-shadow: 0 10px 15px -3px 
+rgba(0,0,0,0.3); } 
+        .card:hover { transform: translateY(-5px); } 
+        .hero-news { grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg, #4f46e5, 
+#06b6d4); min-height: 55vh; padding: 2.5rem; } 
+        .c-tech { background: linear-gradient(135deg, #f43f5e, #fb923c); } 
+        .c-eco { background: linear-gradient(135deg, #10b981, #059669); } 
+        .c-sci { background: linear-gradient(135deg, #8b5cf6, #d946ef); } 
+        .c-spo { background: linear-gradient(135deg, #eab308, #ef4444); } 
+        .tag { align-self: flex-start; background: rgba(15,23,42,0.75); color: #38bdf8; padding: 0.3em 0.9em; 
+border-radius: 30px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; } 
+        h1 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); line-height: 1.2; margin: 1rem 0; } 
+        h2 { font-size: 1.25rem; line-height: 1.3; margin: 0.8rem 0; } 
+        p { font-size: 0.95rem; opacity: 0.92; margin-bottom: 1.2rem; } 
+        .meta { font-size: 0.8rem; font-weight: 600; opacity: 0.85; display: flex; justify-content: space-between; 
+border-top: 1px solid rgba(255,255,255,0.25); padding-top: 0.75rem; } 
+        footer { text-align: center; padding: 3vh 5vw; background: #1e293b; color: #94a3b8; font-size: 0.9rem; 
+margin-top: 5vh; } 
+        @media (max-width: 1024px) { 
+            .container { grid-template-columns: 1fr 1fr; } 
+            .hero-news { grid-column: span 2; min-height: 40vh; } 
+        } 
+        @media (max-width: 640px) { 
+            header { flex-direction: column; gap: 1rem; padding: 1rem 4vw; } 
+            nav { flex-wrap: wrap; justify-content: center; gap: 0.5rem; } 
+            .container { grid-template-columns: 1fr; width: 92vw; } 
+            .hero-news { grid-column: span 1; padding: 1.5rem; min-height: 35vh; } 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+    <header> 
+        <a href="#" class="logo">⚡ PulseDaily</a> 
+        <nav> 
+            <a href="#top">Top Stories</a> 
+            <a href="#tech">Tech</a> 
+            <a href="#planet">Planet</a> 
+            <a href="#science">Science</a> 
+            <a href="#sports">Sports</a> 
+        </nav> 
+    </header> 
+ 
+    <div class="ticker"> 
+        <span>🔥 LIVE:</span> 
+        <span>Global AI Summit announces breakthrough quantum processors • Green energy grids surpass 
+60% milestone</span> 
+    </div> 
+ 
+    <main class="container"> 
+        <article class="card hero-news" id="top"> 
+            <span class="tag">Featured Headline</span> 
+            <div> 
+                <h1>Next-Gen Neural Chips Redefine Edge Computing Speeds</h1> 
+                <p>Engineers unveil ultra-low-power architectures capable of running complex generative models 
+directly on handheld devices without cloud latency.</p> 
+            </div> 
+            <div class="meta"><span>By Kavisha P.</span><span>5 mins read • Dec 2026</span></div> 
+        </article> 
+ 
+        <article class="card c-tech" id="tech"> 
+            <span class="tag">CyberTech</span> 
+            <div> 
+                <h2>WebAssembly 3.0 Adoption Hits Record Highs</h2> 
+                <p>Browser-native desktop applications see a 300% surge in developer deployment across cloud 
+platforms.</p> 
+            </div> 
+            <div class="meta"><span>Tech Desk</span><span>2h ago</span></div> 
+        </article> 
+ 
+        <article class="card c-eco" id="planet"> 
+            <span class="tag">EcoFuture</span> 
+            <div> 
+                <h2>Ocean Thermal Plants Power Coastal Smart Cities</h2> 
+                <p>Clean kinetic turbines now supply uninterrupted baseline electricity to three million 
+homes.</p> 
+            </div> 
+            <div class="meta"><span>Environment</span><span>4h ago</span></div> 
+        </article> 
+ 
+        <article class="card c-sci" id="science"> 
+            <span class="tag">Space &amp; Orbit</span> 
+            <div> 
+                <h2>Lunar South Pole Base Completes Autonomous 3D Dome</h2> 
+                <p>Robotic rovers finish sintering regolith radiation shields ahead of the upcoming crewed 
+mission.</p> 
+            </div> 
+            <div class="meta"><span>Astro News</span><span>6h ago</span></div> 
+        </article> 
+ 
+        <article class="card c-spo" id="sports"> 
+            <span class="tag">Athletics</span> 
+            <div> 
+                <h2>Smart Stadiums Introduce Real-Time AR Telemetry</h2> 
+                <p>Fans experience live player biometrics and trajectory overlays directly through stadium 
+visors.</p> 
+            </div> 
+            <div class="meta"><span>Sports Arena</span><span>8h ago</span></div> 
+        </article> 
+    </main> 
+   <footer> 
+        <p>&copy; 2026 PulseDaily Media Network • Built with Responsive Viewport &amp; Relative 
+Units</p> 
+    </footer> 
+</body> 
+</html> 
+Output Screenshot:

@@ -1,0 +1,109 @@
+Practical 16
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo elements ::before and ::after to insert decorative or functional content without modifying HTML.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 16. 
+Aim: Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo elements ::before and ::after to 
+insert decorative or functional content without modifying HTML. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>CS Study Roadmap | Pseudo-Classes &amp; Elements</title> 
+    <style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; } 
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 2.5rem 5%; 
+line-height: 1.6; counter-reset: step; } 
+         
+        ::selection { background: #f59e0b; color: #0f172a; } 
+ 
+        .wrapper { max-width: 750px; margin: 0 auto; background: #1e293b; padding: 2rem; border-radius: 
+16px; border: 1px solid #334155; } 
+ 
+        h1 { font-size: 1.8rem; margin-bottom: 1rem; position: relative; display: inline-block; } 
+        h1::before { content: "🚀 "; } 
+        h1::after { content: ""; display: block; width: 60%; height: 4px; background: linear-gradient(90deg, 
+#f59e0b, #ec4899); border-radius: 2px; margin-top: 0.3rem; } 
+ 
+        .intro { color: #cbd5e1; margin-bottom: 1.8rem; } 
+        .intro::first-letter { font-size: 2.2rem; font-weight: 900; color: #f59e0b; float: left; line-height: 1; 
+margin-right: 0.4rem; } 
+ 
+        .roadmap { list-style: none; margin-bottom: 2rem; } 
+        .roadmap li { padding: 0.9rem 1.2rem; margin-bottom: 0.7rem; background: #0f172a; border-radius: 
+8px; border-left: 4px solid #3b82f6; transition: transform 0.2s, background 0.2s; display: flex; justify-
+content: space-between; align-items: center; } 
+        .roadmap li:nth-child(odd) { border-left-color: #8b5cf6; } 
+        .roadmap li:first-child { border-left-color: #10b981; } 
+        .roadmap li:hover { transform: translateX(8px); background: #334155; } 
+ 
+        .roadmap li::before { counter-increment: step; content: "Module " counter(step) ": "; font-weight: 800; 
+color: #38bdf8; margin-right: 0.5rem; } 
+        .roadmap li[data-badge]::after { content: attr(data-badge); background: #f43f5e; color: white; font-size: 
+0.7rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 12px; text-transform: uppercase; } 
+ 
+        .tasks { margin-bottom: 2rem; padding: 1.2rem; background: #0f172a; border-radius: 10px; } 
+        .task-item { display: block; margin-bottom: 0.6rem; cursor: pointer; font-weight: 500; } 
+        .task-item input { margin-right: 0.6rem; accent-color: #10b981; transform: scale(1.2); } 
+        .task-item input:checked + span { text-decoration: line-through; color: #64748b; } 
+        .task-item input:checked + span::after { content: " ✓ Completed"; color: #10b981; font-weight: 700; 
+font-size: 0.85rem; text-decoration: none; display: inline-block; margin-left: 0.5rem; } 
+ 
+        .search-box { width: 100%; padding: 0.8rem 1rem; border-radius: 8px; border: 2px solid #475569; 
+background: #0f172a; color: white; font-size: 0.95rem; margin-bottom: 1.5rem; transition: 0.2s; } 
+        .search-box:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 
+0.35); } 
+ 
+        .links a { display: inline-block; color: #fcd34d; text-decoration: none; font-weight: 600; margin-right: 
+1.5rem; } 
+        .links a:hover { text-decoration: underline; } 
+        .links a[href^="https"]::after { content: " ↗ (" attr(href) ")"; font-size: 0.8rem; color: #94a3b8; font-
+weight: 400; } 
+ 
+        .btn { display: inline-block; margin-top: 1.5rem; background: #f59e0b; color: #0f172a; font-weight: 
+800; padding: 0.75rem 1.5rem; border: none; border-radius: 8px; cursor: pointer; transition: 0.15s; } 
+        .btn:hover { background: #fbbf24; } 
+        .btn:active { transform: scale(0.95); } 
+    </style> 
+</head> 
+<body> 
+ 
+    <main class="wrapper"> 
+        <h1>Computer Science Roadmap</h1> 
+        <p class="intro">Master core programming concepts and frontend architectures interactively. Check 
+off tasks below and hover over modules to experience CSS pseudo-elements and pseudo-classes in 
+action.</p> 
+ 
+        <input type="text" class="search-box" placeholder="Click to focus: Search modules or topics..."> 
+ 
+        <ul class="roadmap"> 
+            <li data-badge="Core">ANSI C Control Flow &amp; Pointers</li> 
+            <li>Data Structures &amp; Matrix Algorithms</li> 
+            <li data-badge="New">Semantic HTML5 &amp; WCAG Accessibility</li> 
+            <li data-badge="Hot">Responsive CSS Grid &amp; Flexbox</li> 
+        </ul> 
+ 
+        <div class="tasks"> 
+            <label class="task-item"><input type="checkbox" checked><span>Complete Lab Experiment 9 
+(Student Portal)</span></label> 
+            <label class="task-item"><input type="checkbox"><span>Submit CSS Selectors &amp; Box Model 
+Assignment</span></label> 
+            <label class="task-item"><input type="checkbox"><span>Practice C Structure &amp; Matrix 
+Multiplication</span></label> 
+        </div> 
+<div class="links"> 
+            <a href="https://chitkara.edu.in">University Portal</a> 
+            <a href="https://developer.mozilla.org">MDN Web Docs</a> 
+        </div> 
+       <button type="button" class="btn">Save Progress</button> 
+    </main> 
+</body> 
+</html> 
+Output Screenshot:

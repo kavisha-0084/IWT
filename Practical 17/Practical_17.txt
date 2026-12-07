@@ -1,0 +1,141 @@
+Practical 17
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Develop a website by applying CSS transforms, transitions, and keyframe animations to images, buttons, cards, and other interface elements.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 17. 
+Aim: Develop a website by applying CSS transforms, transitions, and keyframe animations to images, buttons, 
+cards, and other interface elements. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Quantum Core | Interactive Animations Hub</title> 
+    <style> 
+        @keyframes pulseGlow { 
+            0% { transform: scale(1); box-shadow: 0 0 10px rgba(139, 92, 246, 0.4); } 
+            50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(139, 92, 246, 0.8), 0 0 40px rgba(236, 72, 
+153, 0.5); } 
+            100% { transform: scale(1); box-shadow: 0 0 10px rgba(139, 92, 246, 0.4); } 
+        } 
+ 
+        @keyframes drift { 
+            0% { transform: translate(0, 0) rotate(0deg); } 
+            50% { transform: translate(3vw, 5vh) rotate(180deg); } 
+            100% { transform: translate(0, 0) rotate(360deg); } 
+        } 
+ 
+        @keyframes scanline { 
+            0% { transform: translateY(-100%); } 
+            100% { transform: translateY(100%); } 
+        } 
+ 
+        @keyframes floatCard { 
+            0% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); } 
+            50% { transform: translateY(-10px) rotateX(2deg) rotateY(2deg); } 
+            100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); } 
+        } 
+ 
+        * { box-sizing: border-box; margin: 0; padding: 0; } 
+        body { font-family: system-ui, sans-serif; background: #070a13; color: #f8fafc; min-height: 100vh; 
+overflow-x: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; 
+padding: 2rem; position: relative; } 
+ 
+        .background-orb { position: absolute; width: 350px; height: 350px; background: radial-gradient(circle, 
+rgba(139, 92, 246, 0.15) 0%, transparent 70%); border-radius: 50%; filter: blur(50px); pointer-events: none; 
+animation: drift 15s infinite ease-in-out; } 
+        .orb-1 { top: 10%; left: 15%; } 
+        .orb-2 { bottom: 10%; right: 15%; animation-delay: -5s; } 
+ 
+        .dashboard-container { position: relative; z-index: 10; max-width: 900px; width: 100%; text-align: 
+center; } 
+ 
+        .core-node { width: 100px; height: 100px; background: linear-gradient(135deg, #8b5cf6, #ec4899); 
+border-radius: 50%; margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-size: 
+3rem; animation: pulseGlow 4s infinite ease-in-out; position: relative; overflow: hidden; cursor: pointer; 
+transition: transform 0.3s; } 
+        .core-node:hover { transform: rotate(360deg) scale(1.15); } 
+        .core-node::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+background: linear-gradient(rgba(255,255,255,0.4), transparent); animation: scanline 2s infinite linear; } 
+ 
+        h1 { font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #ec4899, #8b5cf6, 
+#3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; } 
+        .sub { color: #94a3b8; font-size: 1.1rem; margin-bottom: 3rem; } 
+ 
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; width: 
+100%; margin-bottom: 3rem; } 
+ 
+        .card { background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 
+16px; padding: 2rem; backdrop-filter: blur(12px); text-align: left; display: flex; flex-direction: column; 
+justify-content: space-between; height: 280px; position: relative; overflow: hidden; transform-style: 
+preserve-3d; perspective: 1000px; animation: floatCard 6s infinite ease-in-out; transition: border-color 0.4s, 
+box-shadow 0.4s, transform 0.4s; } 
+        .card-2 { animation-delay: -2s; } 
+        .card-3 { animation-delay: -4s; } 
+ 
+        .card:hover { border-color: rgba(236, 72, 153, 0.6); box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2); 
+transform: translateY(-8px) scale(1.02) rotateY(5deg); } 
+ 
+        .icon-box { font-size: 2.5rem; margin-bottom: 1rem; transition: transform 0.5s ease-in-out; } 
+        .card:hover .icon-box { transform: scale(1.2) rotate(15deg); } 
+ 
+        h2 { font-size: 1.35rem; color: white; margin-bottom: 0.5rem; } 
+        p { font-size: 0.95rem; color: #94a3b8; line-height: 1.5; } 
+ 
+        .action-btn { background: linear-gradient(90deg, #8b5cf6, #ec4899); border: none; border-radius: 30px; 
+color: white; padding: 0.85rem 2rem; font-size: 1rem; font-weight: 700; cursor: pointer; position: relative; 
+overflow: hidden; transition: box-shadow 0.3s, transform 0.2s; display: inline-flex; align-items: center; gap: 
+0.5rem; } 
+        .action-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4); } 
+        .action-btn:active { transform: translateY(-1px) scale(0.98); } 
+         
+        .action-btn::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; 
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: left 0.5s; } 
+        .action-btn:hover::before { left: 150%; } 
+    </style> 
+</head> 
+<body> 
+<div class="background-orb orb-1"></div> 
+    <div class="background-orb orb-2"></div> 
+ 
+    <main class="dashboard-container"> 
+         
+        <div class="core-node" aria-hidden="true">⚛️</div> 
+        <h1>Quantum Node Cluster</h1> 
+        <p class="sub">Hover and click nodes to manipulate dynamic visual states</p> 
+<div class="grid"> 
+            <article class="card card-1"> 
+                <div class="icon-box" aria-hidden="true">⚡</div> 
+                <div> 
+                    <h2>Hyperdrive Core</h2> 
+                    <p>Engineered with zero-point fields to deliver immediate acceleration vectors.</p> 
+                </div> 
+            </article> 
+<article class="card card-2"> 
+                <div class="icon-box" aria-hidden="true">🛡️</div> 
+                <div> 
+                    <h2>Stasis Shield</h2> 
+                    <p>Reinforces localized spacetime fabric against subatomic energy dispersion.</p> 
+                </div> 
+            </article> 
+<article class="card card-3"> 
+                <div class="icon-box" aria-hidden="true">📡</div> 
+                <div> 
+                    <h2>Deep Relay</h2> 
+                    <p>Synchronizes high-frequency signals across vast interstellar networks instantly.</p> 
+                </div> 
+            </article> 
+        </div> 
+<button type="button" class="action-btn"> 
+            Initiate Pulse Wave 
+        </button> 
+</main> 
+</body> 
+</html> 
+Output Screenshot:

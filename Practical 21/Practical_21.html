@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical 21 - Introduction to Web Technologies</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.65;color:#1f2937}
+header{border-bottom:2px solid #1d4ed8;padding-bottom:1rem;margin-bottom:1.5rem}
+h1,h2{color:#1e3a8a} .meta{color:#475569} pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:1rem;border-radius:8px;font:0.9rem/1.5 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header><h1>Practical 21</h1><p>Introduction to Web Technologies (26CSE0106)</p><p class="meta">Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University</p></header>
+<h2>Aim</h2><p>A responsive college event webpage contains multiple images, CSS files, and media resources. Test the webpage on different browsers and screen sizes, identify compatibility issues, and optimize its images, CSS, and media resources to improve loading performance.</p>
+<h2>Practical Record Details</h2>
+<p>This experiment is documented as a procedure, observation, or deployment/testing activity in the supplied practical record. The complete extracted content is included below for reference.</p>
+<pre>Experiment No. 21. 
+Aim: A responsive college event webpage contains multiple images, CSS files, and media resources. Test the 
+webpage on different browsers and screen sizes, identify compatibility issues, and optimize its images, CSS, and 
+media resources to improve loading performance. 
+Objective: 
+The objective of this exercise is to evaluate the rendering consistency and load performance of a media-rich 
+college event webpage across distinct browser engines and device form factors. Specific goals include: 
+1. Auditing cross-browser rendering inconsistencies across Chromium, WebKit, and Gecko browser 
+engines. 
+2. Profiling network transfer footprints, rendering delays, and runtime layout instability. 
+3. Implementing asset-level optimizations for images, stylesheets, and embedded media to achieve 
+measurable improvements in Core Web Vitals. 
+ 
+Tools and Environment 
+The testing and optimization workflow utilized standard developer tooling: 
+ 
+Browser Engines Tested: 
+o Chromium (Google Chrome, Microsoft Edge) 
+o Gecko (Mozilla Firefox) 
+o WebKit (Apple Safari) 
+ 
+Testing Utilities: 
+o Chrome DevTools (Network Throttling, Elements Panel, Coverage Profiler) 
+o Google Lighthouse (Core Web Vitals diagnostic engine) 
+o W3C HTML5 and CSS3 Validation Services 
+ 
+Emulated Device Profiles: 
+o Desktop display: 1920 × 1080 px (Unthrottled LAN) 
+o Tablet viewport: 768 × 1024 px (WiFi simulation) 
+o Mobile viewport: 390 × 844 px (Simulated Fast 3G: 1.6 Mbps download, 750 kbps upload, 
+150 ms RTT) 
+ 
+Diagnostic Methodology and Observations 
+1 Initial Performance Baseline 
+An initial Lighthouse audit on the unoptimized event page under mobile conditions indicated high latency 
+and rendering friction: 
+Performance Metric 
+Unoptimized 
+Baseline 
+Target 
+Threshold 
+Impact / Source 
+First Contentful Paint 
+(FCP) 
+2.8 s 
+≤ 1.8 s 
+Render-blocking external stylesheets 
+Largest Contentful Paint 
+(LCP) 
+5.4 s 
+≤ 2.5 s 
+Uncompressed 3.4 MB JPEG hero 
+banner 
+Cumulative Layout Shift 
+(CLS) 
+0.38 
+≤ 0.10 
+Missing image dimension attributes 
+Total Blocking Time (TBT) 420 ms 
+≤ 200 ms 
+Heavy CSS recalculations &amp; deep 
+selectors 
+Total Payload Transferred 8.2 MB 
+≤ 2.0 MB 
+Redundant assets and uncompressed 
+bitmaps 
+2 Observed Cross-Browser Issues 
+1. Flexbox &amp; Grid Reflow Variations: On older Safari releases, nested flex items failed to respect 
+min-width: 0, causing event schedule columns to overflow the screen horizontally. 
+2. Layout Shifts During Asset Retrieval: As photo gallery assets loaded asynchronously over slow 
+connections, surrounding text blocks jumped repeatedly down the page because container heights 
+were undeclared. 
+3. Dead Clicks Caused by Overlapping Layers: A transparent fixed header container overlapped top-
+row tab buttons on tablet breakpoints, blocking pointer events. 
+4. Deadweight CSS Overhead: DevTools Coverage analysis revealed that 68% of stylesheet rules 
+were unused during the initial landing page view. 
+ 
+Implementation Details and Corrections 
+1 Image and Media Optimization 
+A. Format Conversion 
+All static JPEG and PNG images were re-encoded into WebP and AVIF formats. AVIF was designated for 
+the primary above-the-fold hero image, delivering an average size reduction of 52% relative to JPEG 
+without perceptual loss of clarity. 
+B. Responsive Delivery via &lt;picture&gt; and srcset 
+Rather than dispatching full-resolution desktop photographs to mobile clients, resolution switching was 
+implemented: 
+&lt;picture&gt; 
+  &lt;source srcset=&quot;assets/hero-event-1200.avif 1200w, assets/hero-event-600.avif 600w&quot;  
+          sizes=&quot;(max-width: 768px) 100vw, 1200px&quot;  
+          type=&quot;image/avif&quot;&gt; 
+  &lt;source srcset=&quot;assets/hero-event-1200.webp 1200w, assets/hero-event-600.webp 600w&quot;  
+          sizes=&quot;(max-width: 768px) 100vw, 1200px&quot;  
+          type=&quot;image/webp&quot;&gt; 
+  &lt;img src=&quot;assets/hero-event-1200.jpg&quot;  
+       alt=&quot;Auditorium crowd during the annual cultural fest opening keynote&quot;  
+       width=&quot;1200&quot;  
+       height=&quot;600&quot;  
+       fetchpriority=&quot;high&quot;&gt; 
+&lt;/picture&gt; 
+C. Layout Shift Prevention (CLS Mitigation) 
+Explicit width and height integer attributes were assigned to all &lt;img&gt; tags. This enables the browser 
+engine to compute the intrinsic aspect ratio via the default User Agent stylesheet (aspect-ratio: 
+attr(width) / attr(height)), reserving the bounding box prior to network completion. 
+D. Deferred Loading 
+Below-the-fold event schedule images, guest speaker headshots, and sponsor banners were modified with 
+native lazy loading: 
+&lt;img src=&quot;assets/speaker-01.webp&quot;  
+     alt=&quot;Dr. Sharma presenting keynote on robotics&quot;  
+     width=&quot;400&quot;  
+     height=&quot;400&quot;  
+     loading=&quot;lazy&quot;&gt; 
+ 
+2 Stylesheet and Rendering Optimization 
+A. Eliminating Render-Blocking CSS 
+Non-critical stylesheets (such as event feedback modal themes and print media styles) were decoupled from 
+critical rendering paths using link preloading: 
+&lt;!-- Critical path styles loaded synchronously --&gt; 
+&lt;link rel=&quot;stylesheet&quot; href=&quot;css/critical.min.css&quot;&gt; 
+ 
+&lt;!-- Non-critical components loaded asynchronously --&gt; 
+&lt;link rel=&quot;preload&quot; href=&quot;css/modal-forms.min.css&quot; as=&quot;style&quot; 
+onload=&quot;this.onload=null;this.rel=&#x27;stylesheet&#x27;&quot;&gt; 
+&lt;noscript&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/modal-forms.min.css&quot;&gt;&lt;/noscript&gt; 
+B. Selector Simplification 
+Deeply nested descendant selectors were replaced with single-class utility declarations. Selectors structured 
+as div.main-container ul.event-list li a.btn were refactored to .event-action-btn, reducing 
+CSS engine recalculation overhead during scroll events. 
+C. Compositor-Only Animations 
+Hover and interaction keyframes were audited to prevent layout and paint thrashing. Properties triggering 
+reflows (width, height, top, margin) were replaced with compositor-friendly operations (transform and 
+opacity): 
+/* Inefficient: triggers continuous browser reflow */ 
+.event-card:hover { 
+  top: -8px; 
+} 
+ 
+/* Optimized: executed exclusively on the GPU compositor thread */ 
+.event-card { 
+  transition: transform 0.25s ease-out; 
+  will-change: transform; 
+} 
+.event-card:hover { 
+  transform: translateY(-8px); 
+} 
+D. Off-Screen DOM Rendering Suppression 
+For long schedule listings containing numerous sub-sessions, the modern CSS containment property was 
+applied: 
+.session-row { 
+  content-visibility: auto; 
+  contain-intrinsic-size: 0 120px; 
+} 
+This signals the layout engine to skip layout computation for session rows outside the active viewport until 
+scrolled into view. 
+ 
+Post-Optimization Results and Verification 
+Following the deployment of the optimized code and asset pipeline, the test suite was re-executed under 
+identical network throttling settings: 
+Metric 
+Pre-Optimization Post-Optimization Percentage Improvement 
+Total Page Weight 
+8.2 MB 
+1.45 MB 
+-82.3% 
+Largest Contentful Paint (LCP) 5.4 s 
+1.6 s 
+-70.4% 
+First Contentful Paint (FCP) 
+2.8 s 
+1.1 s 
+-60.7% 
+Cumulative Layout Shift (CLS) 0.38 
+0.02 
+-94.7% 
+Lighthouse Performance Score 46 / 100 
+96 / 100 
++108.7% 
+Cross-browser testing confirmed that the event schedule grid and responsive navigation bar rendered 
+identically across Chromium, Gecko, and WebKit without layout breaking or element clipping. 
+ 
+Practical Takeaways and Conclusion 
+1. Asset Dimensions Are Essential: Declaring width and height attributes directly within HTML 
+markup is the most reliable method to eliminate layout shifts caused by dynamic media loading. 
+2. Modern Image Formats Yield Major Dividends: Transitioning from legacy uncompressed formats 
+to WebP and AVIF drastically reduces mobile bandwidth demand while preserving visual fidelity. 
+3. Compositor Efficiency: Restricting micro-interactions to CSS transforms and opacity preserves 
+high frame rates and responsiveness across low-spec client hardware. 
+4. Validation Maintains Integrity: Routine validation against W3C standards ensures consistent 
+parsing across varying rendering engines and prevents nesting bugs from cascading into layout 
+failures. 
+Output Screenshot:</pre>
+</body></html>

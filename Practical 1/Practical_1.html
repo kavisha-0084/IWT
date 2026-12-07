@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical 1 - Introduction to Web Technologies</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.65;color:#1f2937}
+header{border-bottom:2px solid #1d4ed8;padding-bottom:1rem;margin-bottom:1.5rem}
+h1,h2{color:#1e3a8a} .meta{color:#475569} pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:1rem;border-radius:8px;font:0.9rem/1.5 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header><h1>Practical 1</h1><p>Introduction to Web Technologies (26CSE0106)</p><p class="meta">Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University</p></header>
+<h2>Aim</h2><p>Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools</p>
+<h2>Practical Record Details</h2>
+<p>This experiment is documented as a procedure, observation, or deployment/testing activity in the supplied practical record. The complete extracted content is included below for reference.</p>
+<pre>Experiment No. 1. 
+Aim: Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser 
+Developer Tools 
+Objective: Client-Server Architecture is a foundational model for how the web operates, dictating how the 
+browser (client) interacts with websites (servers). 
+ 
+1. Conceptual Model: Client–Server Architecture 
+This model is a distributed application structure that partitions tasks between providers of a resource 
+(servers) and service requesters (clients). 
+ 
+The Client: This is the application one uses to read a web page or use a web browser (Chrome, 
+Firefox, Safari). The client is the initiator. It sends a request for data or a page. 
+ 
+The Server: This is a remote computer system that &quot;serves&quot; content. It listens for incoming requests 
+and responds to them by processing data and returning information. 
+ 
+The Communication Mechanism: Clients and servers talk to each other over a network (like the 
+Internet) using a protocol, most commonly HTTP (Hypertext Transfer Protocol). 
+ 
+2. Seeing it in Action: Observing HTTP requests 
+A. Pre-Visualization (Simulated) 
+If we are using a terminal as a client to create, move, and query files on a server, the terminal history is a 
+perfect metaphor for the discrete, request-based nature of HTTP. The user&#x27;s prompt (green) is the client 
+request; the command output (white) is the server response. 
+The specific interaction below shows a user moving a file (mv), viewing a protected system file (less), and 
+then querying the manual definitions of two fundamental tools (whatis cat, whatis less).  
+B. Observing the Real Dialogue: Browser Developer Tools 
+HTTP interaction using Browser Developer Tools. 
+Step 1: Opening Developer Tools 
+After opening any webpage (e.g., google.com) in browser, right-click anywhere and select &quot;Inspect,&quot; or 
+press F12 (or Cmd + Option + I on Mac). 
+Step 2: Navigate to the &#x27;Network&#x27; Tab 
+Click on the &quot;Network&quot; tab at the top of the pane that appears. This tab is the telescope into the HTTP 
+traffic. By default, it may be empty. 
+Step 3: Trigger a Request (Reload the Page) 
+Reload the page (press F5 or Ctrl+R). The Network tab will suddenly fill with dozens, perhaps hundreds, of 
+entries. Each entry represents one client-server interaction—one HTTP GET request. 
+Step 4: Analyse a Single GET Request 
+Click on the very first entry (which usually has the name of the website domain itself). A new panel will 
+open, detailing that request. Observe the following key tabs: 
+I. The Headers Tab (The Request Metadata) 
+This is where you see the request parameters sent by the client, and the initial metadata received from the 
+server. Look for: 
+ 
+General: 
+o Request URL: (e.g., https://www.google.com/) is exactly what the client requested. 
+Compare this to the user executing the whatis cat command. The command is the URL. 
+o Request Method: (GET). The client is saying &quot;give me this.&quot; Compare to running cat or 
+less. 
+o Status Code: (200 OK). This is the server&#x27;s primary response code. A green 200 means 
+success. Compare to the successful, direct output of the whereis and whatis commands. 
+ 
+Request Headers: (What our browser tells google) 
+o User-Agent: Identifies the browser type and operating system. (e.g., &quot;Mozilla/5.0 (Windows 
+NT 10.0; Win64; x64)...&quot;). 
+o Accept: What format the client wants (e.g., text/html). 
+ 
+Response Headers: (What Google (server) tells the browser) 
+o Content-Type: (e.g., text/html; charset=UTF-8). The server confirms that it is sending 
+an HTML document. 
+o Date: When the response was generated. 
+II. The Payload (or Request) Tab (Data Sent) 
+For a GET request, this tab is usually empty or shows simple URL parameters. However, if we submit a 
+search query, the search terms (e.g., q=Client-Server+Architecture) will appear here as data sent from 
+the client. 
+III. The Response Tab (The Server&#x27;s Answer) 
+This tab displays the body of the server&#x27;s response. 
+ 
+What you will see: A massive, disorganized wall of code (HTML, JavaScript, CSS). This is the raw 
+definition of the Google homepage. 
+ 
+The Analogy: This raw response code is analogous to the multiline output of the manual pages 
+(whatis less), or even the contents of /etc/passwd that were viewed using less. The terminal 
+shows simple, filtered text output; the browser receives raw code and then renders it into the visual 
+page we see. 
+Output Screenshot:</pre>
+</body></html>

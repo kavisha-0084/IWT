@@ -1,0 +1,104 @@
+Practical 14
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 14. 
+Aim: Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, 
+wrapping, and sizing. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Gourmet Food Menu</title> 
+    <style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; } 
+        body { font-family: system-ui, sans-serif; background-color: #fafaf9; color: #44403c; padding: 2rem 
+5%; } 
+        header { text-align: center; margin-bottom: 3rem; } 
+        header h1 { font-size: 2.2rem; color: #1c1917; margin-bottom: 0.5rem; } 
+        header p { color: #78716c; font-size: 1.1rem; } 
+        .menu-container { display: flex; flex-flow: row wrap; justify-content: center; gap: 2rem; max-width: 
+1200px; margin: 0 auto; } 
+        .menu-item { display: flex; flex-direction: column; background: white; border: 1px solid #e7e5e4; 
+border-radius: 12px; width: 350px; min-height: 420px; overflow: hidden; box-shadow: 0 4px 6px -1px 
+rgba(0,0,0,0.05); transition: transform 0.2s; } 
+        .menu-item:hover { transform: translateY(-5px); } 
+        .item-img { height: 200px; background-color: #f5f5f4; display: flex; justify-content: center; align-
+items: center; font-size: 4.5rem; border-bottom: 2px solid #f5f5f4; } 
+        .item-content { display: flex; flex-direction: column; flex-grow: 1; padding: 1.5rem; gap: 0.75rem; } 
+        .item-meta { display: flex; justify-content: space-between; align-items: center; } 
+        .badge { background-color: #fef2f2; color: #b91c1c; font-size: 0.75rem; font-weight: 700; text-
+transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 20px; } 
+        .price { font-weight: 800; color: #1c1917; font-size: 1.25rem; } 
+        .item-title { font-size: 1.25rem; color: #1c1917; font-weight: 700; } 
+        .item-desc { font-size: 0.9rem; color: #78716c; line-height: 1.5; margin-bottom: auto; } 
+        .order-btn { background-color: #b91c1c; color: white; border: none; border-radius: 8px; padding: 
+0.75rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-
+items: center; gap: 0.5rem; transition: background 0.2s; } 
+        .order-btn:hover { background-color: #991b1b; } 
+        @media (max-width: 400px) { .menu-item { width: 100%; } } 
+    </style> 
+</head> 
+<body> 
+ 
+    <header> 
+        <h1>Our Culinary Masterpieces</h1> 
+        <p>Gourmet dishes prepared fresh daily by our executive chefs</p> 
+    </header> 
+ 
+    <main class="menu-container"> 
+         
+        <article class="menu-item"> 
+            <div class="item-img" aria-hidden="true">🍔</div> 
+            <div class="item-content"> 
+                <div class="item-meta"> 
+                    <span class="badge">Signature</span> 
+                    <span class="price">₹450</span> 
+                </div> 
+                <h2 class="item-title">Classic Truffle Burger</h2> 
+                <p class="item-desc">Premium Angus beef patty layered with white truffle aioli, aged cheddar, 
+caramelized onions, and fresh brioche bun.</p> 
+                <button type="button" class="order-btn">🛒 Add to Order</button> 
+            </div> 
+        </article> 
+ 
+        <article class="menu-item"> 
+            <div class="item-img" aria-hidden="true">🍕</div> 
+            <div class="item-content"> 
+                <div class="item-meta"> 
+                    <span class="badge">Woodfired</span> 
+                    <span class="price">₹550</span> 
+                </div> 
+                <h2 class="item-title">Artisan Margherita Pizza</h2> 
+                <p class="item-desc">Freshly rolled sourdough crust topped with San Marzano tomato sauce, 
+hand-pulled buffalo mozzarella, fresh basil, and extra virgin olive oil.</p> 
+                <button type="button" class="order-btn">🛒 Add to Order</button> 
+            </div> 
+        </article> 
+ 
+        <article class="menu-item"> 
+            <div class="item-img" aria-hidden="true">🥗</div> 
+            <div class="item-content"> 
+                <div class="item-meta"> 
+                    <span class="badge">Healthy</span> 
+                    <span class="price">₹350</span> 
+                </div> 
+                <h2 class="item-title">Organic Avocado Salad</h2> 
+                <p class="item-desc">Crisp wild greens, hass avocado slices, heirloom cherry tomatoes, toasted 
+pine nuts, drizzled with zesty lemon herb vinaigrette.</p> 
+                <button type="button" class="order-btn">🛒 Add to Order</button> 
+            </div> 
+        </article> 
+ 
+    </main> 
+ 
+</body> 
+</html> 
+Output screenshot:

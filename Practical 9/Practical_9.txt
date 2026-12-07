@@ -1,0 +1,571 @@
+Practical 9
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Create a college/student portal webpage with a well-organized navigation menu, clearly structured content sections, buttons, forms, and feedback messages. Apply basic UI/UX principles to ensure that the interface is intuitive, consistent, and easy to navigate.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 9. 
+Aim: Create a college/student portal webpage with a well-organized navigation menu, clearly structured content 
+sections, buttons, forms, and feedback messages. Apply basic UI/UX principles to ensure that the interface is 
+intuitive, consistent, and easy to navigate. 
+Program: 
+ 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>College Student Portal</title> 
+ 
+<style> 
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: Arial, sans-serif; 
+} 
+ 
+body { 
+    background: #f4f7fc; 
+    color: #172554; 
+} 
+ 
+/* Header */ 
+.header { 
+    background: #17366c; 
+    color: white; 
+    padding: 20px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+} 
+ 
+.header h1 { 
+    font-size: 26px; 
+} 
+ 
+.header p { 
+    font-size: 13px; 
+    margin-top: 5px; 
+} 
+ 
+.profile-top { 
+    font-size: 15px; 
+} 
+ 
+/* Sidebar */ 
+.sidebar { 
+    width: 220px; 
+    height: calc(100vh - 85px); 
+    background: #172d50; 
+    position: fixed; 
+    left: 0; 
+    padding-top: 20px; 
+    overflow-y: auto; 
+} 
+ 
+.sidebar a { 
+    display: block; 
+    color: white; 
+    text-decoration: none; 
+    padding: 15px 25px; 
+    transition: 0.3s; 
+    cursor: pointer; 
+} 
+ 
+.sidebar a:hover, 
+.sidebar a.active { 
+    background: #2862b5; 
+    border-radius: 5px; 
+} 
+ 
+/* Main content */ 
+.main { 
+    margin-left: 220px; 
+    padding: 25px; 
+} 
+ 
+.welcome { 
+    background: linear-gradient(120deg, #dceaff, #a9ccfa); 
+    padding: 35px; 
+    border-radius: 12px; 
+    margin-bottom: 25px; 
+} 
+ 
+.welcome h2 { 
+    font-size: 28px; 
+    margin-bottom: 10px; 
+} 
+ 
+.welcome p { 
+    font-size: 16px; 
+} 
+/* Student details */ 
+.student { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 12px; 
+    margin-bottom: 25px; 
+    box-shadow: 0 2px 8px #dce3ee; 
+} 
+ 
+.student h3 { 
+    margin-bottom: 10px; 
+} 
+ 
+/* Dashboard cards */ 
+.cards { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 15px; 
+    margin-bottom: 25px; 
+} 
+ 
+.card { 
+    background: white; 
+    padding: 25px 15px; 
+    border-radius: 12px; 
+    box-shadow: 0 2px 8px #dce3ee; 
+    text-align: center; 
+} 
+ 
+.card h2 { 
+    font-size: 28px; 
+    color: #2463c5; 
+    margin-bottom: 8px; 
+} 
+ 
+.card p { 
+    color: #52627b; 
+} 
+ 
+/* Content sections */ 
+.sections { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px; 
+} 
+ 
+.section { 
+    background: white; 
+    padding: 22px; 
+    border-radius: 12px; 
+    box-shadow: 0 2px 8px #dce3ee; 
+    margin-bottom: 20px; 
+} 
+ 
+.section h3 { 
+    margin-bottom: 18px; 
+    color: #17366c; 
+    border-bottom: 1px solid #e2e8f0; 
+    padding-bottom: 12px; 
+} 
+ 
+.notice { 
+    padding: 12px 5px; 
+    border-bottom: 1px solid #e5eaf2; 
+    line-height: 1.5; 
+} 
+ 
+/* Quick links */ 
+.quick-links { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px; 
+} 
+ 
+.quick-links button { 
+    padding: 15px; 
+    background: #edf4ff; 
+    color: #174b99; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 15px; 
+} 
+ 
+.quick-links button:hover { 
+    background: #d5e6ff; 
+} 
+ 
+/* Feedback form */ 
+label { 
+    display: block; 
+    margin: 12px 0 7px; 
+} 
+ 
+select, textarea { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 7px; 
+    font-size: 14px; 
+} 
+ 
+textarea { 
+    resize: vertical; 
+    min-height: 100px; 
+} 
+ 
+.submit-btn { 
+    width: 100%; 
+    background: #1761c5; 
+    color: white; 
+    padding: 13px; 
+    border: none; 
+    border-radius: 7px; 
+    margin-top: 15px; 
+    cursor: pointer; 
+    font-size: 16px; 
+} 
+ 
+.submit-btn:hover { 
+    background: #104a9a; 
+} 
+ 
+/* Feedback messages */ 
+.message { 
+    display: none; 
+    background: #dcfce7; 
+    color: #166534; 
+    padding: 13px; 
+    margin-top: 15px; 
+    border-radius: 7px; 
+} 
+ 
+/* Other pages */ 
+.page { 
+    display: none; 
+} 
+ 
+.page.active { 
+    display: block; 
+} 
+ 
+footer { 
+    text-align: center; 
+    padding: 20px; 
+    color: #64748b; 
+    margin-top: 20px; 
+} 
+ 
+/* Responsive design */ 
+@media(max-width: 900px) { 
+    .cards { 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+ 
+    .sections { 
+        grid-template-columns: 1fr; 
+    } 
+} 
+@media(max-width: 600px) { 
+    .header { 
+        padding: 15px; 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 10px; 
+    } 
+ 
+    .sidebar { 
+        width: 100%; 
+        height: auto; 
+        position: relative; 
+        display: flex; 
+        flex-wrap: wrap; 
+        padding: 5px; 
+    } 
+ 
+    .sidebar a { 
+        padding: 10px; 
+        font-size: 13px; 
+    } 
+ 
+    .main { 
+        margin-left: 0; 
+        padding: 15px; 
+    } 
+ 
+    .cards { 
+        grid-template-columns: 1fr 1fr; 
+    } 
+    .welcome { 
+        padding: 22px; 
+    } 
+ 
+    .welcome h2 { 
+        font-size: 22px; 
+    } 
+} 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<!-- Header --> 
+<header class="header"> 
+    <div> 
+        <h1>🎓 ABC College</h1> 
+        <p>Learn • Grow • Excel</p> 
+    </div> 
+ 
+    <div class="profile-top"> 
+        👤 Student Portal | Kavisha Pandey 
+    </div> 
+</header> 
+ 
+<!-- Navigation --> 
+<nav class="sidebar"> 
+    <a class="active" onclick="showPage('dashboard', this)">🏠 Dashboard</a> 
+    <a onclick="showPage('profile', this)">👤 My Profile</a> 
+    <a onclick="showPage('courses', this)">🎓 Courses</a> 
+    <a onclick="showPage('attendance', this)">📅 Attendance</a> 
+    <a onclick="showPage('results', this)">📊 Results</a> 
+    <a onclick="showPage('fees', this)">💳 Fees</a> 
+    <a onclick="showPage('library', this)">📚 Library</a> 
+    <a onclick="showPage('notices', this)">🔔 Notices</a> 
+    <a onclick="showPage('feedback', this)">💬 Feedback</a> 
+</nav> 
+ 
+<!-- Main --> 
+<main class="main"> 
+ 
+<!-- Dashboard --> 
+<div id="dashboard" class="page active"> 
+ 
+    <section class="welcome"> 
+        <h2>Welcome, Kavisha Pandey!</h2> 
+        <p>Your journey towards excellence continues here.</p> 
+    </section> 
+ 
+    <section class="student"> 
+        <h3>Student Information</h3> 
+        <p><b>Name:</b> Kavisha Pandey</p> 
+        <p><b>Course:</b> B.Tech Computer Science</p> 
+        <p><b>Roll Number:</b> CS2024012</p> 
+        <p><b>Semester:</b> 5th Semester</p> 
+    </section> 
+ 
+    <section class="cards"> 
+        <div class="card"> 
+            <h2>8.75</h2> 
+            <p>CGPA</p> 
+        </div> 
+        <div class="card"> 
+            <h2>89%</h2> 
+            <p>Attendance</p> 
+        </div> 
+ 
+        <div class="card"> 
+            <h2>4</h2> 
+            <p>Enrolled Courses</p> 
+        </div> 
+ 
+        <div class="card"> 
+            <h2>₹12,500</h2> 
+            <p>Fees Due</p> 
+        </div> 
+    </section> 
+ 
+    <div class="sections"> 
+ 
+        <section class="section"> 
+            <h3>📢 Latest Notices</h3> 
+            <div class="notice"> 
+                Mid Semester Exams from 15 December 
+            </div> 
+            <div class="notice"> 
+                Library Timings Extended 
+            </div> 
+            <div class="notice"> 
+                Annual Fest Registration Open! 
+            </div> 
+        </section> 
+        <section class="section"> 
+            <h3>🔗 Quick Links</h3> 
+            <div class="quick-links"> 
+                <button onclick="showPage('results')">📄 Results</button> 
+                <button onclick="showPage('fees')">💰 Pay Fees</button> 
+                <button onclick="showPage('library')">📚 E-Library</button> 
+                <button onclick="showPage('courses')">📅 Courses</button> 
+            </div> 
+        </section> 
+ 
+    </div> 
+</div> 
+ 
+<!-- Profile --> 
+<div id="profile" class="page"> 
+    <section class="section"> 
+        <h2>My Profile</h2> 
+        <br> 
+        <p><b>Name:</b> Kavisha Pandey</p><br> 
+        <p><b>Roll No:</b> CS2024012</p><br> 
+        <p><b>Course:</b> B.Tech CSE</p><br> 
+        <p><b>Semester:</b> 5th</p><br> 
+        <p><b>College:</b> ABC College</p> 
+    </section> 
+</div> 
+ 
+<!-- Courses --> 
+<div id="courses" class="page"> 
+    <section class="section"> 
+        <h2>My Courses</h2><br> 
+        <div class="notice">Web Development</div> 
+        <div class="notice">Database Management System</div> 
+        <div class="notice">Computer Networks</div> 
+        <div class="notice">Operating Systems</div> 
+    </section> 
+</div> 
+ 
+<!-- Attendance --> 
+<div id="attendance" class="page"> 
+    <section class="section"> 
+        <h2>Attendance Overview</h2><br> 
+        <h1 style="color:#1761c5;">89%</h1> 
+        <p>Overall Attendance</p><br> 
+        <p>Present: 34 days</p> 
+        <p>Absent: 4 days</p> 
+        <p>Total: 38 days</p> 
+    </section> 
+</div> 
+ 
+<!-- Results --> 
+<div id="results" class="page"> 
+    <section class="section"> 
+        <h2>Academic Results</h2><br> 
+        <p>Semester 1: 8.2 SGPA</p><br> 
+        <p>Semester 2: 8.5 SGPA</p><br> 
+        <p>Semester 3: 8.6 SGPA</p><br> 
+        <p>Semester 4: 8.75 SGPA</p> 
+    </section> 
+</div> 
+ 
+<!-- Fees --> 
+<div id="fees" class="page"> 
+    <section class="section"> 
+        <h2>Fee Details</h2><br> 
+        <h3>Pending Fees: ₹12,500</h3> 
+        <button class="submit-btn" onclick="alert('Payment gateway is not connected. This is a demo 
+portal.')"> 
+            Pay Fees 
+        </button> 
+    </section> 
+</div> 
+ 
+<!-- Library --> 
+<div id="library" class="page"> 
+    <section class="section"> 
+        <h2>College Library</h2><br> 
+        <p>Available Resources:</p><br> 
+        <div class="notice">HTML and CSS Learning Materials</div> 
+        <div class="notice">Database Management Books</div> 
+        <div class="notice">Computer Networks Notes</div> 
+        <div class="notice">Operating Systems E-Books</div> 
+    </section> 
+</div> 
+ 
+<!-- Notices --> 
+<div id="notices" class="page"> 
+    <section class="section"> 
+        <h2>College Notices</h2><br> 
+        <div class="notice">Mid Semester Exams from 15 December 2026</div> 
+        <div class="notice">Library Timings Extended</div> 
+        <div class="notice">Annual Fest Registration Open!</div> 
+        <div class="notice">Project Submission Deadline Announced</div> 
+    </section> 
+</div> 
+<!-- Feedback --> 
+<div id="feedback" class="page"> 
+    <section class="section"> 
+        <h2>Student Feedback Form</h2> 
+ 
+        <form id="feedbackForm"> 
+ 
+            <label for="category">Select Category</label> 
+            <select id="category" required> 
+                <option value="">Choose a category</option> 
+                <option>General</option> 
+                <option>Academic</option> 
+                <option>Library</option> 
+                <option>Infrastructure</option> 
+            </select> 
+ 
+            <label for="feedbackText">Your Feedback</label> 
+            <textarea id="feedbackText" 
+                placeholder="Write your feedback here..." 
+                required></textarea> 
+ 
+            <button type="submit" class="submit-btn"> 
+                Submit Feedback 
+            </button> 
+ 
+        </form> 
+ 
+        <div id="successMessage" class="message"> 
+            ✓ Your feedback has been submitted successfully! 
+        </div> 
+    </section> 
+</div> 
+<footer> 
+    © 2026 ABC College | Student Portal | All Rights Reserved 
+</footer> 
+ 
+</main> 
+ 
+<script> 
+ 
+// Navigation functionality 
+function showPage(pageId, element) { 
+ 
+    // Hide all pages 
+    let pages = document.querySelectorAll('.page'); 
+ 
+    pages.forEach(function(page) { 
+        page.classList.remove('active'); 
+    }); 
+ 
+    // Show selected page 
+    document.getElementById(pageId).classList.add('active'); 
+ 
+    // Update active navigation 
+    let links = document.querySelectorAll('.sidebar a'); 
+ 
+    links.forEach(function(link) { 
+        link.classList.remove('active'); 
+    }); 
+ 
+    if(element) { 
+        element.classList.add('active'); 
+    } else { 
+        links.forEach(function(link) { 
+            if(link.getAttribute('onclick') && 
+               link.getAttribute('onclick').includes("'" + pageId + "'")) { 
+                link.classList.add('active'); 
+            } 
+        }); 
+    } 
+ 
+    window.scrollTo(0, 0); 
+} 
+ 
+// Feedback form functionality 
+document.getElementById('feedbackForm') 
+.addEventListener('submit', function(event) { 
+ 
+    event.preventDefault(); 
+ 
+    document.getElementById('successMessage').style.display = 'block'; 
+ 
+    this.reset(); 
+ 
+}); 
+ 
+</script> 
+ 
+</body> 
+</html> 
+Output Screenshot:

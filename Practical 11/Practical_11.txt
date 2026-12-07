@@ -1,0 +1,75 @@
+Practical 11
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and basic text styling.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 11. 
+Aim: Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, 
+typography, and basic text styling. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>CSS Styling Demonstration</title> 
+    <link rel="stylesheet" href="style.css"> 
+    <style> 
+        #main-banner { 
+            background-color: hsl(215, 28%, 17%); 
+            color: #ffffff; 
+            padding: 2rem 5%; 
+            text-align: center; 
+            border-bottom: 4px solid rgb(217, 119, 6); 
+        } 
+        .subtitle { 
+            font-size: 1.15rem; 
+            font-style: italic; 
+            letter-spacing: 1.5px; 
+            color: rgba(255, 255, 255, 0.85); 
+            margin-top: 0.5rem; 
+        } 
+        article > p { 
+            text-indent: 1.5em; 
+            line-height: 1.7; 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+    <header id="main-banner"> 
+        <h1>CSS Architecture &amp; Typography Lab</h1> 
+        <p class="subtitle">Demonstrating Inline, Internal, and External Stylesheets</p> 
+    </header> 
+ 
+    <main class="container"> 
+        <article class="card"> 
+            <h2>1. Selectors &amp; CSS Units</h2> 
+            <p>This layout uses relative units like <code>rem</code>, <code>em</code>, <code>vw</code>, 
+and <code>%</code> alongside absolute <code>px</code> borders. External CSS styles the base elements 
+and card classes, while internal CSS targets the header ID and child paragraphs.</p> 
+        </article> 
+ 
+        <article class="card"> 
+            <h2>2. Colors &amp; Text Formatting</h2> 
+            <p class="text-demo">Typography properties control 
+font families, weights, alignment, 
+transformations, and decorations across the document.</p> 
+            <p style="color: #b91c1c; background-color: #fef2f2; padding: 12px; border-left: 4px solid #b91c1c; 
+font-weight: 700; text-transform: uppercase;"> 
+                Inline CSS Priority: This paragraph overrides internal and external rules using the style attribute. 
+            </p> 
+        </article> 
+ 
+        <section class="card"> 
+            <h2>3. Interactive Pseudo-Class &amp; Attribute Selectors</h2> 
+            <a href="https://chitkara.edu.in" target="_blank" class="btn">Explore University Portal</a> 
+        </section> 
+    </main> 
+</body> 
+</html> 
+Output Screenshot:

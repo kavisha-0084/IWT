@@ -1,0 +1,136 @@
+Practical 12
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with specificity, and inheritance.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 12. 
+Aim: Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along 
+with specificity, and inheritance. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Student Profile | CSS Selectors &amp; Specificity</title> 
+    <style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; } 
+      body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            color: #334155; 
+            background-color: #f1f5f9; 
+            line-height: 1.6; 
+            padding: 2rem; 
+        } 
+      h1, h2 { color: #0f172a; } 
+        .profile-card { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            background: #ffffff; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 12px; 
+            padding: 2rem; 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
+        } 
+        #student-header { 
+            border-bottom: 3px solid #d97706; 
+            padding-bottom: 1rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        } 
+        .profile-card > section { 
+            margin-bottom: 1.5rem; 
+            padding: 1rem; 
+            background-color: #f8fafc; 
+            border-radius: 8px; 
+        } 
+        section ul li { 
+            margin-left: 1.5rem; 
+            padding: 0.2rem 0; 
+        } 
+        h2 + p { 
+            font-weight: 600; 
+            color: #b45309; 
+            margin-bottom: 0.5rem; 
+        } 
+     a[href^="mailto:"] { 
+            color: #2563eb; 
+            text-decoration: none; 
+            font-weight: 600; 
+        } 
+span[data-status="active"] { 
+            background-color: #dcfce7; 
+            color: #15803d; 
+            padding: 0.25rem 0.75rem; 
+            border-radius: 20px; 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+        } 
+        p { color: #475569; } 
+        .status-text { color: #2563eb; } 
+        #override-rank { color: #16a34a; font-weight: 700; } 
+ 
+        .inheritance-box { 
+            color: #7c3aed; 
+            font-style: italic; 
+            border: 2px dashed #c4b5fd; 
+            padding: 1rem; 
+            border-radius: 8px; 
+        } 
+ 
+        .inheritance-box span { 
+            border: inherit; 
+            padding: 0.1rem 0.4rem; 
+            font-style: normal; 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+    <main class="profile-card"> 
+        <header id="student-header"> 
+            <div> 
+                <h1>Kavisha Pandey</h1> 
+                <p>B.E. Computer Science &amp; Engineering | Roll No: 2610990084</p> 
+            </div> 
+            <span data-status="active">Active Student</span> 
+        </header> 
+        <section> 
+            <h2>Academic Summary</h2> 
+            <p>Semester 1 • Current CGPA: 9.24</p> 
+            <ul> 
+                <li>Data Structures &amp; Algorithms in C</li> 
+                <li>Operating Systems &amp; Architecture</li> 
+                <li>Frontend Web Engineering</li> 
+            </ul> 
+        </section> 
+ 
+        <section> 
+            <h2>CSS Specificity Demonstration</h2> 
+            <p class="status-text" id="override-rank"> 
+                Specificity Winner: This element has an Element tag (p), a Class (.status-text), and an ID 
+(#override-rank). The green ID rule wins (100 &gt; 10 &gt; 1). 
+            </p> 
+        </section> 
+ 
+        <div class="inheritance-box"> 
+            <h2>CSS Inheritance Demonstration</h2> 
+            <p>This paragraph automatically inherits the purple text color and italic font-style from its parent 
+container, while this <span>nested span</span> explicitly forces border inheritance using <code>border: 
+inherit</code>.</p> 
+        </div> 
+ 
+        <footer style="margin-top: 1.5rem; text-align: right;"> 
+            <a href="mailto:kavisha.cs@chitkara.edu">Contact: kavisha.cs@chitkara.edu</a> 
+        </footer> 
+    </main> 
+ 
+</body> 
+</html> 
+Output Screenshot:

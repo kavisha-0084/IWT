@@ -1,0 +1,174 @@
+Practical 5
+Kavisha Pandey | Roll No. 2610990084 | BE CSE, Semester 1 | Chitkara University
+Course: Introduction to Web Technologies (26CSE0106)
+
+AIM
+Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.
+
+RELEVANT DETAILS / PRACTICAL RECORD EXTRACT
+
+Experiment No. 5. 
+Aim: Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements 
+and attributes. 
+Program: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>EXPLORE 2025 | Annual Tech Fest</title> 
+<style> 
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 
+0; background: #f8fafc; color: #1e293b; line-height: 1.6; } 
+.container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; } 
+header { background: #002b49; color: #ffffff; padding: 2.5rem 1.5rem; text-
+align: center; border-radius: 8px; margin-bottom: 2rem; } 
+header h1 { margin: 0; font-size: 2.2rem; } 
+header p { margin: 0.5rem 0 0; color: #93c5fd; font-size: 1.1rem; } 
+nav { display: flex; justify-content: center; gap: 1.5rem; background: #ffffff; 
+padding: 0.8rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+margin-bottom: 2rem; } 
+nav a { color: #002b49; text-decoration: none; font-weight: 600; font-size: 
+0.95rem; } 
+nav a:hover { color: #2563eb; } 
+section { background: #ffffff; padding: 1.8rem; border-radius: 8px; box-shadow: 
+0 1px 3px rgba(0,0,0,0.08); margin-bottom: 2rem; } 
+h2 { color: #002b49; margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-
+bottom: 0.5rem; } 
+.media-container { text-align: center; margin: 1.5rem 0; } 
+img.banner { width: 100%; max-height: 380px; object-fit: cover; border-radius: 
+6px; display: block; } 
+video { width: 100%; max-height: 420px; border-radius: 6px; background: #000; 
+display: block; } 
+audio { width: 100%; max-width: 500px; margin: 1rem 0; } 
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 
+1fr)); gap: 1rem; margin-top: 1rem; } 
+.gallery figure { margin: 0; background: #f1f5f9; padding: 0.5rem; border-
+radius: 6px; text-align: center; } 
+.gallery img { width: 100%; height: 160px; object-fit: cover; border-radius: 
+4px; } 
+figcaption { font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; } 
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; } 
+th, td { padding: 0.75rem; border: 1px solid #e2e8f0; text-align: left; } 
+th { background: #f8fafc; color: #002b49; } 
+.btn { display: inline-block; background: #2563eb; color: #fff; padding: 
+0.75rem 1.5rem; border-radius: 4px; text-decoration: none; font-weight: bold; 
+margin-top: 1rem; } 
+.btn:hover { background: #1d4ed8; } 
+footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 
+0.9rem; } 
+</style> 
+</head> 
+<body> 
+<div class="container"> 
+<header> 
+  <h1>EXPLORE 2025</h1> 
+  <p>Annual National Techno-Cultural Fest &bull; Chitkara University</p> 
+</header> 
+<nav> 
+  <a href="#about">About</a> 
+  <a href="#teaser">Teaser Video</a> 
+  <a href="#anthem">Theme Anthem</a> 
+  <a href="#gallery">Moments</a> 
+  <a href="#schedule">Schedule</a> 
+  <a href="#register">Register</a> 
+</nav> 
+<section id="about"> 
+  <h2>Event Overview</h2> 
+  <div class="media-container"> 
+    <img src="banner.jpg" alt="Chitkara University EXPLORE 2025 Event Banner" 
+class="banner" width="850" height="380" loading="eager"> 
+  </div> 
+  <p>EXPLORE 2025 brings together visionary tech enthusiasts, competitive 
+coders, roboticists, and creative artists from across the nation for three days 
+of innovation, hackathons, and cultural evenings.</p> 
+</section> 
+<section id="teaser"> 
+  <h2>Official Event Teaser</h2> 
+  <p>Watch the highlight reel and promo teaser from the previous edition:</p> 
+  <div class="media-container"> 
+    <video controls poster="poster.jpg" width="800" preload="metadata"> 
+      <source src="teaser.mp4" type="video/mp4"> 
+      <source src="teaser.webm" type="video/webm"> 
+      <track kind="subtitles" src="subtitles_en.vtt" srclang="en" 
+label="English"> 
+      Your browser does not support the video tag. 
+    </video> 
+  </div> 
+</section> 
+<section id="anthem"> 
+  <h2>Official Fest Anthem</h2> 
+  <p>Tune into the high-energy theme track produced for EXPLORE 2025:</p> 
+  <div class="media-container"> 
+    <audio controls preload="none"> 
+      <source src="anthem.mp3" type="audio/mpeg"> 
+      <source src="anthem.ogg" type="audio/ogg"> 
+      Your browser does not support the audio element. 
+    </audio> 
+  </div> 
+</section> 
+<section id="gallery"> 
+  <h2>Previous Edition Highlights</h2> 
+  <div class="gallery"> 
+    <figure> 
+      <img src="hackathon.jpg" alt="Students collaborating during 24-Hour 
+Hackathon" width="260" height="160" loading="lazy"> 
+    <figcaption>24-Hour Flagship Hackathon</figcaption> 
+    </figure> 
+    <figure> 
+      <img src="robotics.jpg" alt="Robotics arena challenge showdown" 
+width="260" height="160" loading="lazy"> 
+      <figcaption>Robotics War Arena</figcaption> 
+    </figure> 
+    <figure> 
+      <img src="cultural.jpg" alt="Cultural stage performances during star 
+night" width="260" height="160" loading="lazy"> 
+      <figcaption>Pro-Nite Musical Extravaganza</figcaption> 
+    </figure> 
+  </div> 
+</section> 
+<section id="schedule"> 
+  <h2>Event Schedule</h2> 
+  <table> 
+    <thead> 
+      <tr> 
+        <th>Day &amp; Time</th> 
+        <th>Event Name</th> 
+        <th>Venue</th> 
+      </tr> 
+    </thead> 
+    <tbody> 
+      <tr> 
+        <td>Day 1 &bull; 10:00 AM</td> 
+        <td>Keynote &amp; Hackathon Kickoff</td> 
+        <td>Exploratorium Auditorium</td> 
+      </tr> 
+      <tr> 
+        <td>Day 2 &bull; 02:00 PM</td> 
+        <td>Robo-Combat Finals</td> 
+        <td>Turing Indoor Arena</td> 
+      </tr> 
+      <tr> 
+        <td>Day 3 &bull; 06:30 PM</td> 
+        <td>Awards Gala &amp; Musical Star Night</td> 
+        <td>University Open Air Amphitheatre</td> 
+      </tr> 
+    </tbody> 
+  </table> 
+</section> 
+<section id="register"> 
+  <h2>Join Us</h2> 
+  <p>Registrations are open for team and solo participation across all 
+technical and cultural verticals.</p> 
+  <a href="mailto:events@chitkara.edu.in?subject=EXPLORE%202025%20Registration" 
+class="btn">Register via Student Portal</a> 
+</section> 
+<footer> 
+  <p>&copy; 2025 Office of Student Affairs &bull; Chitkara University. All 
+rights reserved.</p> 
+</footer> 
+</div> 
+</body> 
+</html> 
+Output Screenshot: 
+25
